@@ -203,11 +203,17 @@
   - [x] `ThemeToggle`: Light/Dark toggle button on header
 - [/] 9.4 Thin App Router & Presentation Pages:
   - [x] Root Layout (`src/app/layout.tsx`): Wrap `ThemeProvider`, `ReduxProvider`, `ToastProvider`, Merriweather font
-  - [x] Header & Navigation (`src/presentation/components/layout/Header.tsx`): Logo, ThemeToggle, Language switcher, user avatar & dropdown
-  - [x] Auth Pages (`src/app/(auth)/login/page.tsx`, `register/page.tsx` -> `LoginPage.tsx`, `RegisterPage.tsx`)
-  - [x] Home Page (`src/presentation/pages/HomePage.tsx`): Upgraded with Header, shared components, interactive room dialog & toasts
+  - [x] Header & Navigation (`src/presentation/components/layout/Header.tsx`): Logo, ThemeToggle, Language switcher, user avatar & dropdown, unverified email banner
+  - [x] Complete Auth Suite (Strict Zero-Anonymous Play):
+    - [x] Login (`(auth)/login/page.tsx` -> `LoginPage.tsx`): Zod validation, auto-redirect if logged in, returnUrl support
+    - [x] Register (`(auth)/register/page.tsx` -> `RegisterPage.tsx`): Full input validation, immediate redirect to `/verify-email`
+    - [x] Email Verification (`(auth)/verify-email/page.tsx` -> `VerifyEmailPage.tsx`): 6-digit OTP, 120s countdown timer, resend button
+    - [x] Forgot/Reset Password (`(auth)/forgot-password/page.tsx` -> `ForgotPasswordPage.tsx`): 2-step OTP password reset
+    - [x] Auth Route Protection Hook (`useAuthGuard.ts`): Guard protected routes and handle auto-redirects
+  - [x] Home Page (`src/presentation/pages/HomePage.tsx`): Upgraded with Header, shared components, interactive room dialog, toasts, strict login prompt for room actions
   - [ ] Lobby Page (`src/app/lobby/page.tsx` -> `LobbyPage.tsx`): Player card, Create room, Join room, Games carousel
   - [ ] Room Waiting Page (`src/app/room/[code]/page.tsx` -> `RoomWaitingPage.tsx`): Realtime socket room, Ready state, in-room Chat drawer with stickers
 - [ ] 9.5 Verification & Responsive Optimization:
   - [ ] Responsive layout verification across Mobile (<640px), Tablet (640-1024px), Desktop (>1024px)
-  - [x] Run `npm run lint` and `npm run build` for zero-error clean validation (7/7 routes built cleanly)
+  - [x] Zero Hardcoded Text: 100% UI strings, toasts, and validation errors declared in `vi.json` & `en.json` via `useI18n()`
+  - [x] Run `npm run lint` and `npm run build` for zero-error clean validation (9/9 routes built cleanly)

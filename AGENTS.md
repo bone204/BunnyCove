@@ -53,6 +53,12 @@ To eliminate file bloat and prevent rule conflicts, project documentation is str
   - **Badges & Pills**: Capsule shape (`999px` / `rounded-full`), padding `12px` horizontal, `4px` vertical (`px-3 py-1`).
   - **Interaction**: Web must enforce `cursor-pointer` and `select-none` on all clickable components; Mobile must trigger `HapticFeedback.lightImpact()` on button taps.
 
+### 6. Strict Authentication & Zero Anonymous Mode (Strict & Non-Negotiable)
+- All players must register and authenticate with a valid account (email, username, password).
+- Anonymous, guest, or unauthenticated play is strictly prohibited across all clients (Web and Mobile).
+- Unauthenticated users must be prompted or redirected to login/register before they can create or join rooms, participate in matches, send chat messages, or view user profiles.
+- Any attempt to access protected features without a valid authenticated session must trigger an immediate authentication prompt or redirection to the login view.
+
 ---
 
 ## 📱 PART II: FLUTTER MOBILE DIRECTIVES (`mobile/`)

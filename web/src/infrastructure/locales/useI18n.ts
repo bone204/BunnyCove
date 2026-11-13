@@ -30,7 +30,18 @@ export function useI18n() {
   }, []);
 
   const t = useCallback(
-    (key: string, fallback?: string): string => {
+    (
+      key: string,
+      paramsOrFallback?: Record<string, string | number> | string,
+      fallback?: string
+    ): string => {
+      const isParamsObject =
+        paramsOrFallback && typeof paramsOrFallback === "object";
+      const params = isParamsObject ? paramsOrFallback : undefined;
+      const defaultText = isParamsObject
+        ? fallback
+        : (paramsOrFallback as string | undefined) ?? fallback;
+
       const dict = dictionaries[locale] || dictionaries.vi;
       const keys = key.split(".");
       let current: unknown = dict;
@@ -43,11 +54,21 @@ export function useI18n() {
         ) {
           current = (current as Record<string, unknown>)[k];
         } else {
-          return fallback ?? key;
+          current = defaultText ?? key;
+          break;
         }
       }
 
-      return typeof current === "string" ? current : fallback ?? key;
+      let result =
+        typeof current === "string" ? current : (defaultText ?? key);
+
+      if (params) {
+        Object.entries(params).forEach(([paramKey, paramValue]) => {
+          result = result.replaceAll(`{${paramKey}}`, String(paramValue));
+        });
+      }
+
+      return result;
     },
     [locale]
   );

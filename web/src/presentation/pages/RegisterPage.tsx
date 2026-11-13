@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -12,32 +12,47 @@ import { Header } from "../components/layout/Header";
 import { useI18n } from "../../infrastructure/locales/useI18n";
 import { useLocalizedError } from "../../infrastructure/locales/useLocalizedError";
 import { authRepository } from "../../infrastructure/repositories/rtk-auth.repository";
+import { useAuthGuard } from "../hooks/useAuthGuard";
 
-const registerSchema = z
-  .object({
-    email: z.string().email("Email không hợp lệ"),
-    username: z
-      .string()
-      .min(3, "Tên đăng nhập tối thiểu 3 ký tự")
-      .regex(/^[a-zA-Z0-9_]+$/, "Chỉ chứa chữ cái, số và dấu gạch dưới"),
-    displayName: z.string().min(2, "Tên hiển thị tối thiểu 2 ký tự"),
-    password: z.string().min(6, "Mật khẩu tối thiểu 6 ký tự"),
-    confirmPassword: z.string().min(6, "Vui lòng xác nhận mật khẩu"),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Mật khẩu xác nhận không khớp",
-    path: ["confirmPassword"],
-  });
-
-type RegisterFormValues = z.infer<typeof registerSchema>;
+interface RegisterFormValues {
+  email: string;
+  username: string;
+  displayName: string;
+  password: string;
+  confirmPassword: string;
+}
 
 export function RegisterPage() {
   const router = useRouter();
   const { t } = useI18n();
   const { getLocalizedError } = useLocalizedError();
   const { showToast } = useToast();
+
+  // If already authenticated, redirect away
+  useAuthGuard({ requireAuth: false });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+
+  const registerSchema = useMemo(
+    () =>
+      z
+        .object({
+          email: z.string().email(t("validation.email_invalid")),
+          username: z
+            .string()
+            .min(3, t("validation.username_min"))
+            .regex(/^[a-zA-Z0-9_]+$/, t("validation.username_pattern")),
+          displayName: z.string().min(2, t("validation.display_name_min")),
+          password: z.string().min(6, t("validation.password_min")),
+          confirmPassword: z.string().min(6, t("validation.confirm_password_required")),
+        })
+        .refine((data) => data.password === data.confirmPassword, {
+          message: t("validation.password_mismatch"),
+          path: ["confirmPassword"],
+        }),
+    [t]
+  );
 
   const {
     register,
@@ -66,8 +81,9 @@ export function RegisterPage() {
         password: values.password,
       });
 
-      showToast(t("auth.register_success", "Đăng ký thành công! Chào mừng đến với Bunny Cove."), "success");
-      router.push("/");
+      showToast(t("toasts.register_success"), "success");
+      // Direct newly registered user immediately to OTP verification
+      router.push("/verify-email");
     } catch (err: unknown) {
       const code = (err as { code?: string }).code;
       const message = (err as Error).message;
@@ -91,10 +107,10 @@ export function RegisterPage() {
               ✨
             </div>
             <h1 className="font-serif text-3xl font-bold text-[var(--foreground)] tracking-tight">
-              {t("auth.create_account", "Tạo tài khoản mới")}
+              {t("auth.register_title")}
             </h1>
             <p className="text-sm text-[var(--text-secondary)] mt-1.5">
-              {t("auth.register_subtitle", "Tham gia cộng đồng Bunny Cove ngay hôm nay!")}
+              {t("auth.register_subtitle")}
             </p>
           </div>
 
@@ -107,24 +123,24 @@ export function RegisterPage() {
               )}
 
               <Input
-                label={t("auth.display_name_label", "Tên hiển thị")}
-                placeholder="Thỏ Trắng"
+                label={t("displayName")}
+                placeholder={t("displayNameHint")}
                 leftIcon={<Sparkles className="w-5 h-5" />}
                 error={errors.displayName?.message}
                 {...register("displayName")}
               />
 
               <Input
-                label={t("auth.username_label", "Tên đăng nhập")}
-                placeholder="thobaymau"
+                label={t("username")}
+                placeholder={t("usernameHint")}
                 leftIcon={<User className="w-5 h-5" />}
                 error={errors.username?.message}
                 {...register("username")}
               />
 
               <Input
-                label={t("auth.email_label", "Địa chỉ Email")}
-                placeholder="bunny@cove.com"
+                label={t("email")}
+                placeholder={t("emailHint")}
                 type="email"
                 leftIcon={<Mail className="w-5 h-5" />}
                 error={errors.email?.message}
@@ -132,7 +148,7 @@ export function RegisterPage() {
               />
 
               <Input
-                label={t("auth.password_label", "Mật khẩu")}
+                label={t("password")}
                 placeholder="••••••••"
                 type="password"
                 leftIcon={<Lock className="w-5 h-5" />}
@@ -141,7 +157,7 @@ export function RegisterPage() {
               />
 
               <Input
-                label={t("auth.confirm_password_label", "Xác nhận mật khẩu")}
+                label={t("confirmPassword")}
                 placeholder="••••••••"
                 type="password"
                 leftIcon={<ShieldCheck className="w-5 h-5" />}
@@ -157,17 +173,17 @@ export function RegisterPage() {
                 rightIcon={<ArrowRight className="w-5 h-5" />}
                 className="mt-2"
               >
-                {t("auth.register_button", "Tạo tài khoản")}
+                {t("auth.register_btn")}
               </Button>
             </form>
 
             <div className="mt-6 pt-6 border-t border-[var(--border)] text-center text-sm text-[var(--text-secondary)]">
-              <span>{t("auth.already_have_account", "Đã có tài khoản?")} </span>
+              <span>{t("alreadyHaveAccount")} </span>
               <Link
                 href="/login"
                 className="font-semibold text-[var(--primary)] hover:underline cursor-pointer"
               >
-                {t("auth.login_now", "Đăng nhập ngay")}
+                {t("auth.login_now")}
               </Link>
             </div>
           </Card>
@@ -176,4 +192,3 @@ export function RegisterPage() {
     </div>
   );
 }
-
