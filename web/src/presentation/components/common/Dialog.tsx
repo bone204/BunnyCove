@@ -27,7 +27,7 @@ export function Dialog({
   children,
   type = "info",
   confirmText = "OK",
-  cancelText = "Hủy",
+  cancelText = "Cancel",
   onConfirm,
   isLoading = false,
 }: DialogProps) {
