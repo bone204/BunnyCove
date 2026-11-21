@@ -40,15 +40,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-sm font-semibold text-[var(--foreground)] select-none"
+            className="text-xs sm:text-sm font-semibold text-[var(--foreground)] select-none flex items-center justify-between"
           >
-            {label}
+            <span>{label}</span>
           </label>
         )}
 
-        <div className="relative flex items-center w-full">
+        <div className="relative flex items-center w-full group">
           {leftIcon && (
-            <div className="absolute left-3.5 flex items-center justify-center text-[var(--text-secondary)] pointer-events-none z-10">
+            <div className="absolute left-3.5 flex items-center justify-center text-[var(--text-secondary)] group-focus-within:text-[var(--primary)] pointer-events-none z-10 transition-colors">
               {leftIcon}
             </div>
           )}
@@ -58,10 +58,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             type={resolvedType}
             disabled={disabled}
-            className={`w-full h-[50px] rounded-[14px] bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--text-secondary)] text-base font-sans transition-all duration-200 border ${
+            className={`w-full h-[50px] rounded-[14px] bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--text-secondary)]/70 text-sm sm:text-base font-sans transition-all duration-200 border shadow-inner shadow-black/[0.02] ${
               error
-                ? "border-[var(--destructive)] focus:ring-2 focus:ring-[var(--destructive)]/20"
-                : "border-[var(--border)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20"
+                ? "border-[var(--error)] focus:ring-2 focus:ring-[var(--error)]/20"
+                : "border-[var(--border)] hover:border-[var(--primary)]/50 focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20"
             } ${leftIcon ? "pl-11" : "pl-4"} ${
               isPassword || rightIcon ? "pr-11" : "pr-4"
             } outline-none disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
@@ -85,7 +85,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         </div>
 
         {error ? (
-          <span className="text-xs font-medium text-[var(--destructive)] select-none">
+          <span className="text-xs font-medium text-[var(--error)] select-none">
             {error}
           </span>
         ) : helperText ? (
@@ -99,4 +99,3 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 );
 
 Input.displayName = "Input";
-

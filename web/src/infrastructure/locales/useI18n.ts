@@ -1,6 +1,13 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+} from "react";
 import viDict from "./vi.json";
 import enDict from "./en.json";
 import { StorageKeys } from "../constants/defaults";
@@ -14,19 +21,58 @@ const dictionaries: Record<Locale, TranslationTree> = {
   en: enDict as TranslationTree,
 };
 
-export function useI18n() {
+const LOCALE_EVENT_NAME = "bunny_cove_locale_change";
+
+export interface I18nContextType {
+  locale: Locale;
+  setLocale: (newLocale: Locale) => void;
+  t: (
+    key: string,
+    paramsOrFallback?: Record<string, string | number> | string,
+    fallback?: string
+  ) => string;
+}
+
+const I18nContext = createContext<I18nContextType | null>(null);
+
+export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("vi");
 
   useEffect(() => {
-    const saved = localStorage.getItem(StorageKeys.locale) as Locale;
-    if (saved && (saved === "vi" || saved === "en")) {
-      setLocaleState(saved);
+    try {
+      const saved = localStorage.getItem(StorageKeys.locale) as Locale;
+      if (saved && (saved === "vi" || saved === "en")) {
+        setLocaleState(saved);
+      }
+    } catch {
+      // Ignore localStorage errors
     }
+
+    const handleLocaleChange = (e: Event) => {
+      const customEvent = e as CustomEvent<Locale>;
+      if (customEvent.detail && (customEvent.detail === "vi" || customEvent.detail === "en")) {
+        setLocaleState(customEvent.detail);
+      }
+    };
+
+    window.addEventListener(LOCALE_EVENT_NAME, handleLocaleChange);
+    return () => {
+      window.removeEventListener(LOCALE_EVENT_NAME, handleLocaleChange);
+    };
   }, []);
 
   const setLocale = useCallback((newLocale: Locale) => {
-    localStorage.setItem(StorageKeys.locale, newLocale);
+    try {
+      localStorage.setItem(StorageKeys.locale, newLocale);
+    } catch {
+      // Ignore
+    }
     setLocaleState(newLocale);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent<Locale>(LOCALE_EVENT_NAME, { detail: newLocale })
+      );
+    }
   }, []);
 
   const t = useCallback(
@@ -73,5 +119,37 @@ export function useI18n() {
     [locale]
   );
 
-  return { locale, setLocale, t };
+  const contextValue = useMemo(
+    () => ({ locale, setLocale, t }),
+    [locale, setLocale, t]
+  );
+
+  return React.createElement(I18nContext.Provider, { value: contextValue }, children);
+}
+
+export function useI18n(): I18nContextType {
+  const context = useContext(I18nContext);
+  if (context) {
+    return context;
+  }
+
+  // Fallback in case of SSR or component outside provider
+  const fallbackT = (
+    key: string,
+    paramsOrFallback?: Record<string, string | number> | string,
+    fallback?: string
+  ): string => {
+    const isParamsObject =
+      paramsOrFallback && typeof paramsOrFallback === "object";
+    const defaultText = isParamsObject
+      ? fallback
+      : (paramsOrFallback as string | undefined) ?? fallback;
+    return defaultText ?? key;
+  };
+
+  return {
+    locale: "vi",
+    setLocale: () => {},
+    t: fallbackT,
+  };
 }

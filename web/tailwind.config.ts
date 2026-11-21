@@ -25,6 +25,18 @@ const config: Config = {
         stamp: "var(--accent-stamp)",
       },
       fontFamily: {
+        sans: [
+          "var(--font-nunito)",
+          "Nunito",
+          "system-ui",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          '"Segoe UI"',
+          "Roboto",
+          '"Helvetica Neue"',
+          "Arial",
+          "sans-serif",
+        ],
         serif: ["var(--font-merriweather)", "Georgia", "serif"],
       },
       borderRadius: {

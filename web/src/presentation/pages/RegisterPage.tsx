@@ -117,7 +117,7 @@ export function RegisterPage() {
           <Card className="p-8 shadow-xl">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               {serverError && (
-                <div className="p-3.5 rounded-xl bg-[var(--destructive)]/10 border border-[var(--destructive)]/30 text-[var(--destructive)] text-sm font-medium">
+                <div className="p-3.5 rounded-2xl bg-[var(--error)]/10 border-2 border-[var(--error)]/30 text-[var(--error)] text-sm font-bold">
                   {serverError}
                 </div>
               )}

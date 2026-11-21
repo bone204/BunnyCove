@@ -3,45 +3,63 @@
 @tailwind utilities;
 
 :root {
-  /* ========================================== */
-  /* LIGHT MODE (Sweet Cream & Honey Oak)       */
-  /* ========================================== */
-  --primary: #C68B59;
-  --primary-hover: #B87333;
-  --background: #FAF7F2;
+  /* ======================================================== */
+  /* LIGHT MODE: HONEY OAK & SWEET CREAM                      */
+  /* Crisp azure skies, honey carrot accents, warm oak wood   */
+  /* ======================================================== */
+  --primary: #FF8D1E;
+  --primary-hover: #F07A0B;
+  --primary-foreground: #FFFFFF;
+  --background: #F8F5EE;
   --surface: #FFFFFF;
-  --foreground: #2C221E;
-  --text-secondary: #8C7A6B;
-  --border: #E6DCCF;
-  --success: #4E8752;
-  --warning: #E08E00;
-  --error: #D90429;
+  --foreground: #2A1D13;
+  --text-secondary: #735D4B;
+  --border: #E8DCCB;
+  --card: #FFFFFF;
+  --card-border: #E8DCCB;
+  --card-foreground: #2A1D13;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
 
-  /* Game & Mascot Accents */
-  --accent-carrot: #FFA502;
-  --accent-bow: #FF7597;
-  --accent-stamp: #FF3366;
+  /* Floating Island Accents */
+  --accent-carrot: #FF8D1E;
+  --accent-bow: #FF5277;
+  --accent-mint: #0EA5E9;
+  --accent-honey: #F59E0B;
+  --accent-cloud: #FFFFFF;
 }
 
 .dark {
-  /* ========================================== */
-  /* DARK MODE (Dark Walnut & Amber Honey Glow)  */
-  /* ========================================== */
-  --primary: #D99B66;
-  --primary-hover: #E5AC7B;
-  --background: #1F1A17;
-  --surface: #2B2420;
-  --foreground: #F5EFE6;
-  --text-secondary: #B3A598;
-  --border: #382E27;
-  --success: #62A867;
-  --warning: #F39C12;
-  --error: #FF5C7A;
+  /* ======================================================== */
+  /* DARK MODE: STARLIT NIGHT CLOUD SEA                       */
+  /* Deep midnight indigo with ethereal mint & teal glow      */
+  /* ======================================================== */
+  --primary: #2DD4BF;
+  --primary-hover: #5EEAD4;
+  --primary-foreground: #090E17;
+  --background: #090E17;
+  --surface: #111B2B;
+  --foreground: #F0F6FF;
+  --text-secondary: #8CA0B8;
+  --border: #1C2C45;
+  --card: #121F33;
+  --card-border: #233A5E;
+  --card-foreground: #F0F6FF;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --error: #F87171;
+  --destructive: #F87171;
+  --destructive-foreground: #090E17;
 
-  /* Game & Mascot Accents */
-  --accent-carrot: #FFA502;
-  --accent-bow: #FF7597;
-  --accent-stamp: #FF3366;
+  /* Floating Island Accents */
+  --accent-carrot: #FF9233;
+  --accent-bow: #FF6584;
+  --accent-mint: #2DD4BF;
+  --accent-honey: #FCD34D;
+  --accent-cloud: #18263D;
 }
 
 @layer base {
@@ -52,21 +70,48 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-merriweather), Georgia, serif;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    font-family: var(--font-nunito), "Quicksand", "Fredoka", system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
 @layer utilities {
   .card-shadow {
-    box-shadow: 0 8px 24px -4px rgba(44, 34, 30, 0.06);
+    box-shadow: 0 16px 36px -4px rgba(10, 20, 35, 0.08), 0 4px 12px -2px rgba(10, 20, 35, 0.04);
   }
 
   .dark .card-shadow {
-    box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 20px 48px -4px rgba(0, 0, 0, 0.65), 0 4px 16px -2px rgba(45, 212, 191, 0.08);
   }
 
-  .btn-shadow {
-    box-shadow: 0 4px 14px rgba(198, 139, 89, 0.25);
+  /* Island Floating Bobbing Animation */
+  @keyframes island-bob {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes island-bob-alt {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  .animate-island {
+    animation: island-bob 6s ease-in-out infinite;
+  }
+
+  .animate-island-delayed-1 {
+    animation: island-bob-alt 7s ease-in-out infinite 1s;
+  }
+
+  .animate-island-delayed-2 {
+    animation: island-bob 8s ease-in-out infinite 2s;
   }
 }

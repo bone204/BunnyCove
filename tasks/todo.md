@@ -211,6 +211,9 @@
     - [x] Forgot/Reset Password (`(auth)/forgot-password/page.tsx` -> `ForgotPasswordPage.tsx`): 2-step OTP password reset
     - [x] Auth Route Protection Hook (`useAuthGuard.ts`): Guard protected routes and handle auto-redirects
   - [x] Home Page (`src/presentation/pages/HomePage.tsx`): Upgraded with Header, shared components, interactive room dialog, toasts, strict login prompt for room actions
+    - [x] Bespoke "Floating Game Isles in Cloud Sea" Visual World: 3-layer rolling cloud waves, drifting clouds with warm sunrays, starlit dark mode
+    - [x] Light Theme Harmony ("Honey Oak & Sweet Cream"): Eradicated mint hospital tint, established radiant honey carrot primary (`#FF8D1E`), warm oat cream (`#F8F5EE`), oak borders (`#E8DCCB`), and morning sunrise gradients
+    - [x] Clean Island Cards & Capsule Pebble Buttons: Centered golden-ratio pills, removed clumsy bottom cloud SVGs, tactile micro-shadows
   - [ ] Lobby Page (`src/app/lobby/page.tsx` -> `LobbyPage.tsx`): Player card, Create room, Join room, Games carousel
   - [ ] Room Waiting Page (`src/app/room/[code]/page.tsx` -> `RoomWaitingPage.tsx`): Realtime socket room, Ready state, in-room Chat drawer with stickers
 - [ ] 9.5 Verification & Responsive Optimization:
