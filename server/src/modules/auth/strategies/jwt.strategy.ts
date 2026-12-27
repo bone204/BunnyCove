@@ -38,6 +38,20 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       });
 
       if (!user) {
+        const memUser = this.prisma.fallbackUsers.get(payload.sub);
+        if (memUser) {
+          return {
+            id: payload.sub,
+            email: memUser.email ?? payload.email,
+            username: memUser.username ?? payload.username,
+            displayName: memUser.displayName ?? payload.username ?? 'Bunny Player',
+            avatarUrl: memUser.avatarUrl ?? DEFAULT_AVATAR_URL,
+            isEmailVerified: Boolean(memUser.isEmailVerified),
+            emailVerifiedAt: memUser.emailVerifiedAt ?? null,
+            createdAt: memUser.createdAt,
+          };
+        }
+
         throw new UnauthorizedException({
           code: ResponseCodes.USER_NOT_FOUND,
           message: 'User account no longer exists',
@@ -50,14 +64,16 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
         throw err;
       }
       // Fallback for in-memory / testing without running database
+      const memUser = this.prisma.fallbackUsers.get(payload.sub);
       return {
         id: payload.sub,
-        email: payload.email,
-        username: payload.username,
-        displayName: payload.username || 'Bunny Player',
-        avatarUrl: DEFAULT_AVATAR_URL,
-        isEmailVerified: false,
-        emailVerifiedAt: null,
+        email: memUser?.email ?? payload.email,
+        username: memUser?.username ?? payload.username,
+        displayName: memUser?.displayName ?? payload.username ?? 'Bunny Player',
+        avatarUrl: memUser?.avatarUrl ?? DEFAULT_AVATAR_URL,
+        isEmailVerified: Boolean(memUser?.isEmailVerified),
+        emailVerifiedAt: memUser?.emailVerifiedAt ?? null,
+        createdAt: memUser?.createdAt,
       };
     }
   }

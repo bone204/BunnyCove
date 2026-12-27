@@ -220,3 +220,26 @@
   - [ ] Responsive layout verification across Mobile (<640px), Tablet (640-1024px), Desktop (>1024px)
   - [x] Zero Hardcoded Text: 100% UI strings, toasts, and validation errors declared in `vi.json` & `en.json` via `useI18n()`
   - [x] Run `npm run lint` and `npm run build` for zero-error clean validation (9/9 routes built cleanly)
+
+---
+
+### Phase 10: Production Dockerization & VPS Deployment (Docker Compose + Nginx + PostgreSQL/Redis)
+
+- [x] 10.1 Production Readiness Adjustments:
+  - [x] Update `server/src/modules/auth/auth.controller.ts` so HTTP-only cookie `secure` flag reads `process.env.COOKIE_SECURE === 'true'`
+  - [x] Add `HealthController` (`/health`), Express `trust proxy`, and `.addServer('/api', 'Reverse Proxy (/api)')` in `server/src/main.ts` Swagger configuration
+  - [x] Enable `output: 'standalone'` in `web/next.config.mjs` for lightweight Next.js production container
+  - [x] Update `web/src/infrastructure/constants/app-urls.ts` and `socket-client.ts` so same-origin Nginx routing (`NEXT_PUBLIC_API_URL=/api`, dynamic `window.location.origin` resolution for Socket.IO) works seamlessly across any VPS IP, port, or domain
+  - [x] Fix `RedisService` ioredis fallback when Upstash is disabled and sync `UploadController` avatar updates through `AuthService`
+- [x] 10.2 Containerization (`Dockerfile` & `.dockerignore`):
+  - [x] Create multi-stage `server/Dockerfile` (`node:22-bookworm-slim` with `openssl`, Prisma Client generation, automatic `prisma db push`, NestJS build, non-root runtime) and `server/.dockerignore`
+  - [x] Create multi-stage `web/Dockerfile` (`node:22-bookworm-slim` standalone Next.js build) and `web/.dockerignore`
+- [x] 10.3 Orchestration & Nginx Reverse Proxy:
+  - [x] Create `deploy/nginx/default.conf` routing `/` -> `web:3000`, `/api/docs` -> `server:3001/api/docs`, `/api/*` -> `server:3001/*` (15MB body limit for uploads), and `/socket.io/` -> `server:3001/socket.io/` (WebSocket Upgrade headers)
+  - [x] Create root `docker-compose.prod.yml` and `.env.production.example` orchestrating `postgres`, `redis`, `server`, `web`, and `nginx` with healthchecks and auto-restart (`unless-stopped`)
+- [x] 10.4 Local Verification Before Deployment:
+  - [x] Verify backend (`npm run lint`, `npm run build`) and web (`npm run lint`, `npm run build`) with zero warnings/errors
+- [x] 10.5 VPS Provisioning & Live Deployment:
+  - [x] Deploy isolated stack to `/opt/bunny-cove` (`127.0.0.1:8083`) on Ubuntu 24.04 VPS without disrupting existing projects
+  - [x] Configure Edge Caddy automatic Let's Encrypt HTTPS + WSS at `https://bunnycove.42-112-26-21.sslip.io`
+  - [x] Verify all 5 containers `Up (healthy)` and all live HTTPS endpoints (`/`, `/login`, `/register`, `/api/health`, `/api/docs`, `/api/chat/stickers`, `/socket.io/`) returning `200 OK`

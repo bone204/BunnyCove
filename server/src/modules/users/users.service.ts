@@ -153,6 +153,9 @@ export class UsersService {
       });
 
       if (!user) {
+        if (this.prisma.fallbackUsers.has(userId)) {
+          return this.buildFallbackProfile(userId);
+        }
         throw new NotFoundException({
           code: ResponseCodes.USER_NOT_FOUND,
           message: 'User account not found',
@@ -221,6 +224,29 @@ export class UsersService {
       });
 
       if (!user) {
+        const memUser = Array.from(this.prisma.fallbackUsers.values()).find(
+          (u) =>
+            u.id?.toLowerCase() === cleanId ||
+            u.username?.trim().toLowerCase() === cleanId,
+        );
+        if (memUser) {
+          return {
+            id: memUser.id,
+            username: memUser.username ?? null,
+            displayName: memUser.displayName,
+            avatarUrl: memUser.avatarUrl ?? DEFAULT_AVATAR_URL,
+            createdAt: memUser.createdAt ?? new Date(),
+            summary: {
+              totalMatches: 0,
+              totalWins: 0,
+              totalLosses: 0,
+              totalDraws: 0,
+              winRate: 0,
+              totalPoints: 1000,
+            },
+            stats: [],
+          };
+        }
         throw new NotFoundException({
           code: ResponseCodes.USER_NOT_FOUND,
           message: `Player '${identifier}' not found`,
@@ -247,6 +273,30 @@ export class UsersService {
       };
     } catch (err: any) {
       if (err instanceof NotFoundException) throw err;
+
+      const memUser = Array.from(this.prisma.fallbackUsers.values()).find(
+        (u) =>
+          u.id?.toLowerCase() === cleanId ||
+          u.username?.trim().toLowerCase() === cleanId,
+      );
+      if (memUser) {
+        return {
+          id: memUser.id,
+          username: memUser.username ?? null,
+          displayName: memUser.displayName,
+          avatarUrl: memUser.avatarUrl ?? DEFAULT_AVATAR_URL,
+          createdAt: memUser.createdAt ?? new Date(),
+          summary: {
+            totalMatches: 0,
+            totalWins: 0,
+            totalLosses: 0,
+            totalDraws: 0,
+            winRate: 0,
+            totalPoints: 1000,
+          },
+          stats: [],
+        };
+      }
 
       throw new NotFoundException({
         code: ResponseCodes.USER_NOT_FOUND,
@@ -280,12 +330,19 @@ export class UsersService {
       const cleanUsername = dto.username.trim().toLowerCase();
 
       // Check if username is already claimed by another user
-      const existing = await this.prisma.user.findFirst({
-        where: {
-          username: { equals: cleanUsername, mode: 'insensitive' },
-          NOT: { id: userId },
-        },
-      });
+      let existing: any = null;
+      try {
+        existing = await this.prisma.user.findFirst({
+          where: {
+            username: { equals: cleanUsername, mode: 'insensitive' },
+            NOT: { id: userId },
+          },
+        });
+      } catch {
+        existing = Array.from(this.prisma.fallbackUsers.values()).find(
+          (u) => u.id !== userId && u.username?.trim().toLowerCase() === cleanUsername,
+        );
+      }
 
       if (existing) {
         throw new ConflictException({
@@ -322,6 +379,22 @@ export class UsersService {
           message: 'Username is already taken by another player',
         });
       }
+
+      const memUser = this.prisma.fallbackUsers.get(userId);
+      if (memUser) {
+        Object.assign(memUser, updateData);
+        return {
+          id: memUser.id,
+          username: memUser.username ?? null,
+          displayName: memUser.displayName,
+          email: memUser.email ?? null,
+          avatarUrl: memUser.avatarUrl ?? DEFAULT_AVATAR_URL,
+          isEmailVerified: Boolean(memUser.isEmailVerified),
+          emailVerifiedAt: memUser.emailVerifiedAt ?? null,
+          createdAt: memUser.createdAt ?? new Date(),
+        };
+      }
+
       throw err;
     }
   }
@@ -455,16 +528,17 @@ export class UsersService {
   }
 
   private buildFallbackProfile(userId: string): DetailedUserProfile {
+    const memUser = this.prisma.fallbackUsers.get(userId);
     return {
       user: {
         id: userId,
-        username: 'bunny_player',
-        displayName: 'Bunny Player',
-        email: 'player@bunny-cove.com',
-        avatarUrl: DEFAULT_AVATAR_URL,
-        isEmailVerified: false,
-        emailVerifiedAt: null,
-        createdAt: new Date(),
+        username: memUser?.username ?? 'bunny_player',
+        displayName: memUser?.displayName ?? 'Bunny Player',
+        email: memUser?.email ?? 'player@bunny-cove.com',
+        avatarUrl: memUser?.avatarUrl ?? DEFAULT_AVATAR_URL,
+        isEmailVerified: Boolean(memUser?.isEmailVerified),
+        emailVerifiedAt: memUser?.emailVerifiedAt ?? null,
+        createdAt: memUser?.createdAt ?? new Date(),
       },
       summary: {
         totalMatches: 0,

@@ -22,7 +22,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import type { Request } from 'express';
 import { UploadService } from './upload.service.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
-import { PrismaService } from '../../common/prisma/prisma.service.js';
+import { AuthService } from '../auth/auth.service.js';
 import { ResponseCodes } from '../../common/constants/response-codes.js';
 
 @ApiTags('Upload & Media')
@@ -30,7 +30,7 @@ import { ResponseCodes } from '../../common/constants/response-codes.js';
 export class UploadController {
   constructor(
     private readonly uploadService: UploadService,
-    private readonly prisma: PrismaService,
+    private readonly authService: AuthService,
   ) {}
 
   @Post('avatar')
@@ -68,15 +68,8 @@ export class UploadController {
 
     const avatarUrl = await this.uploadService.uploadAvatar(file, userId);
 
-    // Persist new avatar URL to database
-    try {
-      await this.prisma.user.update({
-        where: { id: userId },
-        data: { avatarUrl },
-      });
-    } catch {
-      // In-memory or fallback mode
-    }
+    // Persist new avatar URL to database and fallback user cache
+    await this.authService.updateUserAvatar(userId, avatarUrl);
 
     return {
       success: true,

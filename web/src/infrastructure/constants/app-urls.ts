@@ -2,12 +2,22 @@
  * Centralized API and WebSocket URL Endpoints
  * Synchronized with Backend routes.
  */
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
-const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:3000';
+const DEFAULT_LOCAL_SERVER_URL = 'http://localhost:3000';
+const SAME_ORIGIN_TOKEN = 'same-origin';
+
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL || DEFAULT_LOCAL_SERVER_URL;
+const RAW_SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || DEFAULT_LOCAL_SERVER_URL;
+
+export function resolveSocketUrl(): string {
+  if (RAW_SOCKET_URL === SAME_ORIGIN_TOKEN) {
+    return typeof window !== 'undefined' ? window.location.origin : DEFAULT_LOCAL_SERVER_URL;
+  }
+  return RAW_SOCKET_URL;
+}
 
 export const AppUrls = {
   baseUrl: BASE_URL,
-  socketUrl: SOCKET_URL,
+  socketUrl: RAW_SOCKET_URL,
 
   // Auth endpoints
   auth: {

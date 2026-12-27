@@ -29,6 +29,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
           return;
         }
       } catch (err: any) {
+        this.upstashClient = null;
         this.logger.warn(`Upstash Redis connection notice: ${err.message}. Checking fallbacks...`);
       }
     }

@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe, Logger } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module.js';
@@ -9,7 +10,11 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 
 async function bootstrap() {
   const logger = new Logger('Bootstrap');
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+
+  // Trust reverse proxy headers (Nginx / Caddy) in production deployments
+  app.set('trust proxy', 1);
+  app.enableShutdownHooks();
 
   // Enable CORS with credentials for Web and Mobile clients
   app.enableCors({
@@ -53,6 +58,8 @@ async function bootstrap() {
     )
     .addTag('Authentication', 'User registration, login, token refresh, and profile')
     .addTag('Upload & Media', 'Avatar and in-room chat image uploads via Cloudinary')
+    .addServer('/api', 'Reverse Proxy (/api)')
+    .addServer('/', 'Direct Server (/)')
     .build();
 
   const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);
@@ -61,9 +68,9 @@ async function bootstrap() {
   });
 
   const port = process.env.PORT ?? 3000;
-  await app.listen(port);
-  logger.log(`🐰 Bunny Cove Server running on http://localhost:${port}`);
-  logger.log(`📚 Swagger UI available on http://localhost:${port}/api/docs`);
+  await app.listen(port, '0.0.0.0');
+  logger.log(`🐰 Bunny Cove Server running on http://0.0.0.0:${port}`);
+  logger.log(`📚 Swagger UI available on http://0.0.0.0:${port}/api/docs`);
 }
 
 void bootstrap();

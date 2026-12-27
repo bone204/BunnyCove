@@ -375,11 +375,12 @@ export class FriendsService {
         )
         .map((f) => {
           const friendId = f.senderId === userId ? f.receiverId : f.senderId;
+          const memFriend = this.prisma.fallbackUsers.get(friendId);
           return {
             id: friendId,
-            username: 'bunny_friend',
-            displayName: 'Bunny Friend',
-            avatarUrl: null,
+            username: memFriend?.username ?? 'bunny_friend',
+            displayName: memFriend?.displayName ?? 'Bunny Friend',
+            avatarUrl: memFriend?.avatarUrl ?? null,
             friendshipId: f.id,
             since: f.createdAt,
             isOnline: this.notificationsService.isUserOnline(friendId),
@@ -443,28 +444,34 @@ export class FriendsService {
       return {
         received: allPending
           .filter((f) => f.receiverId === userId)
-          .map((f) => ({
-            friendshipId: f.id,
-            createdAt: f.createdAt,
-            sender: {
-              id: f.senderId,
-              username: 'bunny_sender',
-              displayName: 'Bunny Sender',
-              avatarUrl: null,
-            },
-          })),
+          .map((f) => {
+            const memSender = this.prisma.fallbackUsers.get(f.senderId);
+            return {
+              friendshipId: f.id,
+              createdAt: f.createdAt,
+              sender: {
+                id: f.senderId,
+                username: memSender?.username ?? 'bunny_sender',
+                displayName: memSender?.displayName ?? 'Bunny Sender',
+                avatarUrl: memSender?.avatarUrl ?? null,
+              },
+            };
+          }),
         sent: allPending
           .filter((f) => f.senderId === userId)
-          .map((f) => ({
-            friendshipId: f.id,
-            createdAt: f.createdAt,
-            receiver: {
-              id: f.receiverId,
-              username: 'bunny_receiver',
-              displayName: 'Bunny Receiver',
-              avatarUrl: null,
-            },
-          })),
+          .map((f) => {
+            const memReceiver = this.prisma.fallbackUsers.get(f.receiverId);
+            return {
+              friendshipId: f.id,
+              createdAt: f.createdAt,
+              receiver: {
+                id: f.receiverId,
+                username: memReceiver?.username ?? 'bunny_receiver',
+                displayName: memReceiver?.displayName ?? 'Bunny Receiver',
+                avatarUrl: memReceiver?.avatarUrl ?? null,
+              },
+            };
+          }),
       };
     }
   }
@@ -516,15 +523,23 @@ export class FriendsService {
       // Fall through
     }
 
-    return null;
+    return (
+      Array.from(this.prisma.fallbackUsers.values()).find(
+        (u) =>
+          u.id?.toLowerCase() === cleanId ||
+          u.username?.trim().toLowerCase() === cleanId,
+      ) ?? null
+    );
   }
 
   private async findUserById(id: string): Promise<any> {
     try {
-      return await this.prisma.user.findUnique({ where: { id } });
+      const user = await this.prisma.user.findUnique({ where: { id } });
+      if (user) return user;
     } catch {
-      return null;
+      // Fall through
     }
+    return this.prisma.fallbackUsers.get(id) ?? null;
   }
 
   private async findFriendshipById(id: string): Promise<any> {

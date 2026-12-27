@@ -33,6 +33,13 @@ import { AppDefaults } from '../../common/constants/defaults.js';
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  private isCookieSecure(): boolean {
+    if (process.env.COOKIE_SECURE !== undefined) {
+      return process.env.COOKIE_SECURE === 'true';
+    }
+    return process.env.NODE_ENV === 'production';
+  }
+
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ summary: 'Register a new player account' })
@@ -68,7 +75,7 @@ export class AuthController {
     // Set Refresh Token in secure HTTP-only cookie (Web / iOS standard)
     response.cookie('refresh_token', result.tokens.refreshToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: this.isCookieSecure(),
       sameSite: 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
@@ -120,7 +127,7 @@ export class AuthController {
     // Set Refresh Token in secure HTTP-only cookie
     response.cookie('refresh_token', result.tokens.refreshToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: this.isCookieSecure(),
       sameSite: 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
@@ -232,7 +239,7 @@ export class AuthController {
     // Update refresh token cookie
     response.cookie('refresh_token', tokens.refreshToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: this.isCookieSecure(),
       sameSite: 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
@@ -260,7 +267,11 @@ export class AuthController {
     }
 
     // Clear HTTP-only cookie
-    response.clearCookie('refresh_token');
+    response.clearCookie('refresh_token', {
+      httpOnly: true,
+      secure: this.isCookieSecure(),
+      sameSite: 'lax',
+    });
 
     return {
       success: true,

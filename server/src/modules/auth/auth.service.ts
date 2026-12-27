@@ -44,8 +44,10 @@ export class AuthService {
   private readonly jwtSecret = process.env.JWT_SECRET || 'bunny_cove_super_secret_jwt_key';
   private readonly refreshSecret = process.env.JWT_REFRESH_SECRET || 'bunny_cove_refresh_secret_jwt_key';
 
-  // In-memory fallback map for environments where PostgreSQL isn't running yet
-  private inMemoryUsers: Map<string, any> = new Map();
+  // Shared in-memory fallback map for environments where PostgreSQL is offline
+  private get inMemoryUsers(): Map<string, any> {
+    return this.prisma.fallbackUsers;
+  }
 
   constructor(
     private readonly prisma: PrismaService,
@@ -607,6 +609,22 @@ export class AuthService {
       refreshToken,
       expiresIn: 900, // 15 minutes
     };
+  }
+
+  async updateUserAvatar(userId: string, avatarUrl: string): Promise<void> {
+    try {
+      await this.prisma.user.update({
+        where: { id: userId },
+        data: { avatarUrl },
+      });
+    } catch {
+      // Fall back to in-memory user record when PostgreSQL is unavailable
+    }
+
+    const memUser = this.inMemoryUsers.get(userId);
+    if (memUser) {
+      memUser.avatarUrl = avatarUrl;
+    }
   }
 
   private async updateRefreshTokenHash(userId: string, refreshToken: string): Promise<void> {

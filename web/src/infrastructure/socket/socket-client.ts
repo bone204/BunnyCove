@@ -1,5 +1,5 @@
 import { io, Socket } from "socket.io-client";
-import { AppUrls } from "../constants/app-urls";
+import { resolveSocketUrl } from "../constants/app-urls";
 import { HttpClient } from "../http/http-client";
 
 export class SocketClient {
@@ -22,7 +22,7 @@ export class SocketClient {
 
     const token = customToken || HttpClient.getAccessToken();
 
-    this.socket = io(AppUrls.socketUrl, {
+    this.socket = io(resolveSocketUrl(), {
       autoConnect: true,
       reconnection: true,
       reconnectionAttempts: 10,
