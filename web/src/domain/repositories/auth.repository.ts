@@ -2,21 +2,26 @@ import { AuthSession } from "../entities/auth.entity";
 import { User } from "../entities/user.entity";
 
 export interface LoginParams {
+  identifier?: string;
   email?: string;
-  username?: string;
   password: string;
 }
 
 export interface RegisterParams {
   email: string;
-  username: string;
+  username?: string;
   password: string;
-  displayName?: string;
+  displayName: string;
+}
+
+export interface VerifyEmailParams {
+  email: string;
+  otp: string;
 }
 
 export interface ResetPasswordParams {
   email: string;
-  code: string;
+  otp: string;
   newPassword: string;
 }
 
@@ -25,9 +30,8 @@ export interface AuthRepository {
   register(params: RegisterParams): Promise<AuthSession>;
   getMe(): Promise<User>;
   logout(): Promise<void>;
-  verifyEmail(code: string): Promise<boolean>;
+  verifyEmail(params: VerifyEmailParams): Promise<boolean>;
   resendVerification(email: string): Promise<boolean>;
   forgotPassword(email: string): Promise<boolean>;
   resetPassword(params: ResetPasswordParams): Promise<boolean>;
 }
-

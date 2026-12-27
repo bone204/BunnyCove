@@ -5,6 +5,7 @@ import {
   LoginParams,
   RegisterParams,
   ResetPasswordParams,
+  VerifyEmailParams,
 } from "../../domain/repositories/auth.repository";
 import { AuthResponseDto, UserResponseDto } from "../../application/dto/auth.dto";
 import { UserMapper } from "../../application/mappers/user.mapper";
@@ -59,8 +60,8 @@ export class RtkAuthRepository implements AuthRepository {
     }
   }
 
-  async verifyEmail(code: string): Promise<boolean> {
-    await HttpClient.post(AppUrls.auth.verifyEmail, { code });
+  async verifyEmail(params: VerifyEmailParams): Promise<boolean> {
+    await HttpClient.post(AppUrls.auth.verifyEmail, params);
     return true;
   }
 
@@ -81,4 +82,3 @@ export class RtkAuthRepository implements AuthRepository {
 }
 
 export const authRepository = new RtkAuthRepository();
-

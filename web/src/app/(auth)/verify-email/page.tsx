@@ -1,5 +1,10 @@
+import { Suspense } from "react";
 import { VerifyEmailPage } from "@/presentation/pages/VerifyEmailPage";
 
 export default function Page() {
-  return <VerifyEmailPage />;
+  return (
+    <Suspense fallback={null}>
+      <VerifyEmailPage />
+    </Suspense>
+  );
 }

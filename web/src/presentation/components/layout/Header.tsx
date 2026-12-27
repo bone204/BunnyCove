@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LogOut, Globe, Sparkles, MailCheck } from "lucide-react";
 import { ThemeToggle } from "../common/ThemeToggle";
 import { Avatar } from "../common/Avatar";
@@ -12,10 +13,14 @@ import { logout } from "../../../infrastructure/rtk/slices/authSlice";
 import { authRepository } from "../../../infrastructure/repositories/rtk-auth.repository";
 
 export function Header() {
+  const pathname = usePathname();
   const { locale, setLocale, t } = useI18n();
   const dispatch = useAppDispatch();
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
   const [showUserMenu, setShowUserMenu] = useState(false);
+
+  const showVerifyBanner =
+    isAuthenticated && Boolean(user) && !user?.isEmailVerified && pathname !== "/verify-email";
 
   // Floating Island Header Scroll Detection
   const [isVisible, setIsVisible] = useState(true);
@@ -71,12 +76,12 @@ export function Header() {
         className="fixed top-3 sm:top-5 left-1/2 w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-w-5xl z-50 transition-all duration-300 ease-out select-none"
       >
         {/* Email Verification Alert Banner */}
-        {isAuthenticated && user && !user.isEmailVerified && (
-          <div className="mb-2 bg-[#FFF3CD] dark:bg-[#2A2310] border-2 border-[#FFEBAA] dark:border-[#4D3B16] px-4 py-1.5 rounded-full text-center text-xs font-bold text-[#856404] dark:text-[#FFEBAA] flex items-center justify-center gap-2 shadow-sm">
+        {showVerifyBanner && (
+          <div className="mb-2 bg-[#FFF3CD] dark:bg-[#2A2310] border-2 border-[#FFEBAA] dark:border-[#4D3B16] px-4 py-1.5 rounded-full text-center text-xs font-bold text-[#856404] dark:text-[#FFEBAA] flex flex-wrap items-center justify-center gap-x-2 gap-y-1 shadow-sm">
             <span>⚠️ {t("header.verify_email_banner")}</span>
             <Link
               href="/verify-email"
-              className="underline text-[#D98E52] hover:opacity-80 inline-flex items-center gap-1 cursor-pointer"
+              className="underline text-[#D98E52] hover:opacity-80 inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               {t("header.verify_now")}
             </Link>
@@ -84,7 +89,7 @@ export function Header() {
         )}
 
         {/* Floating Pill Nav Bar */}
-        <div className="w-full rounded-full border-2 border-[#E8DCCB] dark:border-[#243B5A] bg-[var(--surface)]/90 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)] px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+        <div className="w-full rounded-full border-2 border-[#E8DCCB] dark:border-[#243B5A] bg-white/90 dark:bg-[#111B2B]/90 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)] px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
           {/* Brand Logo & Name */}
           <Link
             href="/"
@@ -159,7 +164,7 @@ export function Header() {
                         </p>
                       </div>
 
-                      {!user.isEmailVerified && (
+                      {!user.isEmailVerified && pathname !== "/verify-email" && (
                         <Link
                           href="/verify-email"
                           onClick={() => setShowUserMenu(false)}
@@ -199,8 +204,13 @@ export function Header() {
         </div>
       </header>
 
-      {/* Spacer to prevent content from jumping under the floating header */}
-      <div className="h-16 sm:h-20 w-full" aria-hidden="true" />
+      {/* Dynamic spacer matching floating header height (expands when verification banner is visible) */}
+      <div
+        className={`w-full transition-all duration-200 ${
+          showVerifyBanner ? "h-28 sm:h-32" : "h-20 sm:h-24"
+        }`}
+        aria-hidden="true"
+      />
     </>
   );
 }

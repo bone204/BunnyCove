@@ -92,14 +92,19 @@ export class HttpClient {
         return null;
       }
 
-      const json: ApiResponse<{ tokens: { accessToken: string; refreshToken?: string } }> =
-        await response.json();
+      const json: ApiResponse<{
+        accessToken?: string;
+        refreshToken?: string;
+        tokens?: { accessToken: string; refreshToken?: string };
+      }> = await response.json();
 
-      if (json.success && json.data?.tokens.accessToken) {
-        const newAccessToken = json.data.tokens.accessToken;
+      const newAccessToken = json.data?.accessToken ?? json.data?.tokens?.accessToken;
+      const newRefreshToken = json.data?.refreshToken ?? json.data?.tokens?.refreshToken;
+
+      if (json.success && newAccessToken) {
         this.setAccessToken(newAccessToken);
-        if (json.data.tokens.refreshToken) {
-          this.setRefreshToken(json.data.tokens.refreshToken);
+        if (newRefreshToken) {
+          this.setRefreshToken(newRefreshToken);
         }
         return newAccessToken;
       }

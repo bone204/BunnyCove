@@ -51,18 +51,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ showToast, removeToast }}>
       {children}
-      {/* Toast container floating at top center */}
-      <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2.5 pointer-events-none w-full max-w-md px-4">
+      {/* Floating pill toast container at bottom center (1:1 parity with Mobile CustomSnackBar, never overlaps Header) */}
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2.5 pointer-events-none w-full max-w-md px-4">
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl shadow-lg border backdrop-blur-md transition-all duration-300 animate-in fade-in slide-in-from-top-4 w-full select-none ${
+            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl shadow-xl border backdrop-blur-md transition-all duration-300 animate-in fade-in slide-in-from-bottom-4 w-full select-none ${
               toast.type === "success"
-                ? "bg-[var(--success)] text-white border-[var(--success)] shadow-[var(--success)]/20"
+                ? "bg-[#10B981] text-white border-[#059669] shadow-[#10B981]/25"
                 : toast.type === "error"
-                ? "bg-[var(--destructive)] text-white border-[var(--destructive)] shadow-[var(--destructive)]/20"
+                ? "bg-[#EF4444] text-white border-[#DC2626] shadow-[#EF4444]/25"
                 : toast.type === "warning"
-                ? "bg-[var(--warning)] text-white border-[var(--warning)] shadow-[var(--warning)]/20"
+                ? "bg-[#F59E0B] text-white border-[#D97706] shadow-[#F59E0B]/25"
                 : "bg-[var(--surface)] text-[var(--foreground)] border-[var(--border)] shadow-md"
             }`}
           >

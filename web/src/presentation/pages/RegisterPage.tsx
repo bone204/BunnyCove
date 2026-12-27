@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Lock, Mail, User, Sparkles, ArrowRight, ShieldCheck } from "lucide-react";
-import { Card, Button, Input, useToast } from "../components/common";
+import { Lock, Mail, User, Sparkles, Play, ShieldCheck } from "lucide-react";
+import { Card, Button, Input, useToast, CloudSeaBackground } from "../components/common";
 import { Header } from "../components/layout/Header";
 import { useI18n } from "../../infrastructure/locales/useI18n";
 import { useLocalizedError } from "../../infrastructure/locales/useLocalizedError";
@@ -75,19 +75,18 @@ export function RegisterPage() {
 
     try {
       await authRepository.register({
-        email: values.email,
-        username: values.username,
-        displayName: values.displayName,
+        email: values.email.trim(),
+        username: values.username.trim(),
+        displayName: values.displayName.trim(),
         password: values.password,
       });
 
       showToast(t("toasts.register_success"), "success");
       // Direct newly registered user immediately to OTP verification
-      router.push("/verify-email");
+      router.push(`/verify-email?email=${encodeURIComponent(values.email.trim())}`);
     } catch (err: unknown) {
       const code = (err as { code?: string }).code;
-      const message = (err as Error).message;
-      const localized = getLocalizedError(code, message);
+      const localized = getLocalizedError(code);
       setServerError(localized);
       showToast(localized, "error");
     } finally {
@@ -96,28 +95,29 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)]">
+    <div className="min-h-screen flex flex-col bg-[var(--background)] relative overflow-x-hidden">
+      <CloudSeaBackground />
       <Header />
 
-      <main className="flex-1 flex items-center justify-center p-4 sm:p-6 my-6">
+      <main className="flex-1 flex items-center justify-center p-4 sm:p-6 my-4 relative z-10">
         <div className="w-full max-w-md">
           {/* Title */}
           <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-[var(--primary)]/15 border border-[var(--primary)]/30 text-3xl mb-3 shadow-sm">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-[#FF8D1E]/15 dark:bg-[#2DD4BF]/15 border-2 border-[#FF8D1E]/30 dark:border-[#2DD4BF]/35 text-3xl mb-3 shadow-sm">
               ✨
             </div>
-            <h1 className="font-serif text-3xl font-bold text-[var(--foreground)] tracking-tight">
+            <h1 className="font-sans text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight">
               {t("auth.register_title")}
             </h1>
-            <p className="text-sm text-[var(--text-secondary)] mt-1.5">
+            <p className="text-sm text-[var(--text-secondary)] font-medium mt-1.5">
               {t("auth.register_subtitle")}
             </p>
           </div>
 
-          <Card className="p-8 shadow-xl">
+          <Card className="p-6 sm:p-8 shadow-xl bg-white/95 dark:bg-[#121F33]/95 backdrop-blur-md border-2 border-[#E8DCCB] dark:border-[#233A5E]">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               {serverError && (
-                <div className="p-3.5 rounded-2xl bg-[var(--error)]/10 border-2 border-[var(--error)]/30 text-[var(--error)] text-sm font-bold">
+                <div className="p-3.5 rounded-2xl bg-[#EF4444]/10 border-2 border-[#EF4444]/35 text-[#DC2626] dark:text-[#F87171] text-sm font-bold">
                   {serverError}
                 </div>
               )}
@@ -170,18 +170,18 @@ export function RegisterPage() {
                 variant="primary"
                 fullWidth
                 isLoading={isSubmitting}
-                rightIcon={<ArrowRight className="w-5 h-5" />}
+                rightIcon={<Play className="w-4 h-4 fill-current ml-0.5" />}
                 className="mt-2"
               >
                 {t("auth.register_btn")}
               </Button>
             </form>
 
-            <div className="mt-6 pt-6 border-t border-[var(--border)] text-center text-sm text-[var(--text-secondary)]">
+            <div className="mt-6 pt-6 border-t border-[var(--border)] text-center text-sm text-[var(--text-secondary)] font-medium">
               <span>{t("alreadyHaveAccount")} </span>
               <Link
                 href="/login"
-                className="font-semibold text-[var(--primary)] hover:underline cursor-pointer"
+                className="font-black text-[var(--primary)] hover:underline cursor-pointer"
               >
                 {t("auth.login_now")}
               </Link>

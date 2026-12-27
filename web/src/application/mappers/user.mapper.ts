@@ -6,25 +6,28 @@ export class UserMapper {
   static toDomain(dto: UserResponseDto): User {
     return {
       id: dto.id,
-      email: dto.email,
-      username: dto.username,
+      email: dto.email ?? null,
+      username: dto.username ?? null,
       displayName: dto.displayName,
-      avatarUrl: dto.avatarUrl,
-      isEmailVerified: dto.isEmailVerified,
-      emailVerifiedAt: dto.emailVerifiedAt,
-      createdAt: dto.createdAt,
+      avatarUrl: dto.avatarUrl ?? null,
+      isEmailVerified: Boolean(dto.isEmailVerified),
+      emailVerifiedAt: dto.emailVerifiedAt ?? null,
+      createdAt: dto.createdAt ?? new Date().toISOString(),
     };
   }
 
   static toAuthSession(dto: AuthResponseDto): AuthSession {
+    const accessToken = dto.accessToken ?? dto.tokens?.accessToken ?? "";
+    const refreshToken = dto.refreshToken ?? dto.tokens?.refreshToken;
+    const expiresIn = dto.expiresIn ?? dto.tokens?.expiresIn;
+
     return {
       user: this.toDomain(dto.user),
       tokens: {
-        accessToken: dto.tokens.accessToken,
-        refreshToken: dto.tokens.refreshToken,
-        expiresIn: dto.tokens.expiresIn,
+        accessToken,
+        refreshToken,
+        expiresIn,
       },
     };
   }
 }
-

@@ -1,18 +1,19 @@
 export interface LoginRequestDto {
+  identifier?: string;
   email?: string;
-  username?: string;
   password: string;
 }
 
 export interface RegisterRequestDto {
   email: string;
-  username: string;
+  username?: string;
   password: string;
-  displayName?: string;
+  displayName: string;
 }
 
 export interface VerifyEmailRequestDto {
-  code: string;
+  email: string;
+  otp: string;
 }
 
 export interface ResendVerificationRequestDto {
@@ -25,7 +26,7 @@ export interface ForgotPasswordRequestDto {
 
 export interface ResetPasswordRequestDto {
   email: string;
-  code: string;
+  otp: string;
   newPassword: string;
 }
 
@@ -35,9 +36,9 @@ export interface UserResponseDto {
   username: string | null;
   displayName: string;
   avatarUrl: string | null;
-  isEmailVerified: boolean;
+  isEmailVerified?: boolean;
   emailVerifiedAt?: string | null;
-  createdAt: string;
+  createdAt?: string;
 }
 
 export interface AuthTokensDto {
@@ -48,6 +49,8 @@ export interface AuthTokensDto {
 
 export interface AuthResponseDto {
   user: UserResponseDto;
-  tokens: AuthTokensDto;
+  accessToken?: string;
+  refreshToken?: string;
+  expiresIn?: number;
+  tokens?: AuthTokensDto;
 }
-

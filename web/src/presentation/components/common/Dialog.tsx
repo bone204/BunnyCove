@@ -49,19 +49,19 @@ export function Dialog({
   const iconConfig = {
     info: {
       icon: <Info className="w-8 h-8 text-[var(--primary)]" />,
-      bg: "bg-[var(--primary)]/10",
+      bg: "bg-[#FF8D1E]/15 dark:bg-[#2DD4BF]/15 border border-[#FF8D1E]/30 dark:border-[#2DD4BF]/30",
     },
     warning: {
       icon: <AlertTriangle className="w-8 h-8 text-[var(--warning)]" />,
-      bg: "bg-[var(--warning)]/10",
+      bg: "bg-[#F59E0B]/15 border border-[#F59E0B]/30",
     },
     error: {
       icon: <AlertCircle className="w-8 h-8 text-[var(--destructive)]" />,
-      bg: "bg-[var(--destructive)]/10",
+      bg: "bg-[#EF4444]/15 border border-[#EF4444]/30",
     },
     confirm: {
       icon: <HelpCircle className="w-8 h-8 text-[var(--primary)]" />,
-      bg: "bg-[var(--primary)]/10",
+      bg: "bg-[#FF8D1E]/15 dark:bg-[#2DD4BF]/15 border border-[#FF8D1E]/30 dark:border-[#2DD4BF]/30",
     },
   }[type];
 
@@ -74,7 +74,7 @@ export function Dialog({
       />
 
       {/* Modal Dialog Container */}
-      <div className="relative z-10 w-full max-w-md rounded-[24px] bg-[var(--surface)] text-[var(--foreground)] border border-[var(--border)] p-6 shadow-2xl transition-all duration-300 animate-in fade-in zoom-in-95 select-none">
+      <div className="relative z-10 w-full max-w-md rounded-[24px] bg-[var(--surface)] text-[var(--foreground)] border-2 border-[var(--border)] p-6 shadow-2xl transition-all duration-300 animate-in fade-in zoom-in-95 select-none">
         {/* Close Button */}
         <button
           disabled={isLoading}
@@ -91,7 +91,7 @@ export function Dialog({
           >
             {iconConfig.icon}
           </div>
-          <h3 className="text-xl font-bold tracking-tight text-[var(--foreground)] mb-2">
+          <h3 className="text-xl font-black tracking-tight text-[var(--foreground)] mb-2">
             {title}
           </h3>
           {message && (
@@ -105,7 +105,7 @@ export function Dialog({
 
         {/* Action Buttons */}
         <div className="mt-6 flex items-center justify-center gap-3">
-          {isConfirm && (
+          {(isConfirm || Boolean(onConfirm)) && (
             <Button
               variant="secondary"
               fullWidth
