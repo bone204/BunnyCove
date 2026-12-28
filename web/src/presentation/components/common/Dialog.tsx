@@ -48,20 +48,20 @@ export function Dialog({
 
   const iconConfig = {
     info: {
-      icon: <Info className="w-8 h-8 text-[var(--primary)]" />,
-      bg: "bg-[#FF8D1E]/15 dark:bg-[#2DD4BF]/15 border border-[#FF8D1E]/30 dark:border-[#2DD4BF]/30",
+      icon: <Info className="w-8 h-8 text-primary" />,
+      bg: "bg-primary-soft",
     },
     warning: {
-      icon: <AlertTriangle className="w-8 h-8 text-[var(--warning)]" />,
-      bg: "bg-[#F59E0B]/15 border border-[#F59E0B]/30",
+      icon: <AlertTriangle className="w-8 h-8 text-warning" />,
+      bg: "bg-warning-soft",
     },
     error: {
-      icon: <AlertCircle className="w-8 h-8 text-[var(--destructive)]" />,
-      bg: "bg-[#EF4444]/15 border border-[#EF4444]/30",
+      icon: <AlertCircle className="w-8 h-8 text-error" />,
+      bg: "bg-error-soft",
     },
     confirm: {
-      icon: <HelpCircle className="w-8 h-8 text-[var(--primary)]" />,
-      bg: "bg-[#FF8D1E]/15 dark:bg-[#2DD4BF]/15 border border-[#FF8D1E]/30 dark:border-[#2DD4BF]/30",
+      icon: <HelpCircle className="w-8 h-8 text-primary" />,
+      bg: "bg-primary-soft",
     },
   }[type];
 
@@ -69,17 +69,17 @@ export function Dialog({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-backdrop/55 backdrop-blur-sm transition-opacity"
         onClick={() => !isLoading && onClose()}
       />
 
       {/* Modal Dialog Container */}
-      <div className="relative z-10 w-full max-w-md rounded-[24px] bg-[var(--surface)] text-[var(--foreground)] border-2 border-[var(--border)] p-6 shadow-2xl transition-all duration-300 animate-in fade-in zoom-in-95 select-none">
+      <div className="relative z-10 w-full max-w-md rounded-[24px] bg-surface-elevated text-foreground border border-border p-6 card-shadow transition-all duration-300 animate-in fade-in zoom-in-95 select-none">
         {/* Close Button */}
         <button
           disabled={isLoading}
           onClick={onClose}
-          className="absolute right-4 top-4 p-1.5 rounded-full text-[var(--text-secondary)] hover:text-[var(--foreground)] hover:bg-[var(--background)] transition-colors cursor-pointer select-none"
+          className="absolute right-4 top-4 p-1.5 rounded-full text-textSecondary hover:text-foreground hover:bg-surface-subtle transition-colors cursor-pointer select-none"
         >
           <X className="w-5 h-5" />
         </button>
@@ -91,11 +91,11 @@ export function Dialog({
           >
             {iconConfig.icon}
           </div>
-          <h3 className="text-xl font-black tracking-tight text-[var(--foreground)] mb-2">
+          <h3 className="text-xl font-black tracking-tight text-foreground mb-2">
             {title}
           </h3>
           {message && (
-            <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm">
+            <p className="text-sm text-textSecondary leading-relaxed max-w-sm">
               {message}
             </p>
           )}

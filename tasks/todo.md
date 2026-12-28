@@ -216,9 +216,14 @@
     - [x] Clean Island Cards & Capsule Pebble Buttons: Centered golden-ratio pills, removed clumsy bottom cloud SVGs, tactile micro-shadows
   - [ ] Lobby Page (`src/app/lobby/page.tsx` -> `LobbyPage.tsx`): Player card, Create room, Join room, Games carousel
   - [ ] Room Waiting Page (`src/app/room/[code]/page.tsx` -> `RoomWaitingPage.tsx`): Realtime socket room, Ready state, in-room Chat drawer with stickers
-- [ ] 9.5 Verification & Responsive Optimization:
+- [/] 9.5 Verification & Responsive Optimization:
   - [ ] Responsive layout verification across Mobile (<640px), Tablet (640-1024px), Desktop (>1024px)
   - [x] Zero Hardcoded Text: 100% UI strings, toasts, and validation errors declared in `vi.json` & `en.json` via `useI18n()`
+  - [x] 9.5.1 Global Design Token Synchronization & Natural Cozy Surface Redesign (Zero Hardcoded Hexes):
+    - [x] Centralize 100% of Light & Dark RGB/CSS color tokens, elevation shadows, and button states in `web/src/app/globals.css` & `web/tailwind.config.ts`
+    - [x] Replace neon wireframe `border-2` dark mode with warm elevated surfaces, `1px` hairline borders, and recessed game-isle wells
+    - [x] Refactor all Web common components, Header, Background, HomePage, and Auth pages to eliminate 100% of hardcoded `#hex` color literals
+    - [x] Verify with zero-hex regex audit (0 matches), `tsc --noEmit` (0 errors), `eslint src` (0 errors), and live reload on `http://localhost:3001`
   - [x] Run `npm run lint` and `npm run build` for zero-error clean validation (9/9 routes built cleanly)
 
 ---

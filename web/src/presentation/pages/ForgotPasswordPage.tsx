@@ -113,7 +113,7 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] relative overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-background relative overflow-x-hidden">
       <CloudSeaBackground />
       <Header />
 
@@ -121,24 +121,24 @@ export function ForgotPasswordPage() {
         <div className="w-full max-w-md">
           {/* Header Title */}
           <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-[#FF8D1E]/15 dark:bg-[#2DD4BF]/15 border-2 border-[#FF8D1E]/30 dark:border-[#2DD4BF]/35 text-3xl mb-3 shadow-sm">
-              <KeyRound className="w-8 h-8 text-[var(--primary)]" />
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-primary-soft text-3xl mb-3 card-shadow">
+              <KeyRound className="w-8 h-8 text-primary" />
             </div>
-            <h1 className="font-sans text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight">
+            <h1 className="font-sans text-2xl sm:text-3xl font-black text-foreground tracking-tight">
               {step === "email"
                 ? t("auth.forgot_password_title")
                 : t("auth.reset_password_title")}
             </h1>
-            <p className="text-sm text-[var(--text-secondary)] font-medium mt-1.5 max-w-xs mx-auto">
+            <p className="text-sm text-textSecondary font-medium mt-1.5 max-w-xs mx-auto">
               {step === "email"
                 ? t("auth.forgot_password_subtitle")
                 : t("auth.reset_password_subtitle", { email: targetEmail })}
             </p>
           </div>
 
-          <Card className="p-6 sm:p-8 shadow-xl bg-white/95 dark:bg-[#121F33]/95 backdrop-blur-md border-2 border-[#E8DCCB] dark:border-[#233A5E]">
+          <Card className="p-6 sm:p-8 bg-surface/95 backdrop-blur-md">
             {serverError && (
-              <div className="p-3.5 rounded-2xl bg-[#EF4444]/10 border-2 border-[#EF4444]/35 text-[#DC2626] dark:text-[#F87171] text-sm font-bold mb-5">
+              <div className="p-3.5 rounded-2xl bg-error-soft border border-error/30 text-error-text text-sm font-bold mb-5">
                 {serverError}
               </div>
             )}
@@ -216,10 +216,10 @@ export function ForgotPasswordPage() {
               </form>
             )}
 
-            <div className="mt-6 pt-6 border-t border-[var(--border)] text-center">
+            <div className="mt-6 pt-6 border-t border-border text-center">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--primary)] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> {t("auth.back_to_login")}
               </Link>

@@ -126,7 +126,7 @@ export function VerifyEmailPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] relative overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-background relative overflow-x-hidden">
       <CloudSeaBackground />
       <Header />
 
@@ -134,30 +134,30 @@ export function VerifyEmailPage() {
         <div className="w-full max-w-md">
           {/* Header Icon & Title */}
           <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-[#FF8D1E]/15 dark:bg-[#2DD4BF]/15 border-2 border-[#FF8D1E]/30 dark:border-[#2DD4BF]/35 text-3xl mb-3 shadow-sm">
-              <MailCheck className="w-8 h-8 text-[var(--primary)]" />
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-primary-soft text-3xl mb-3 card-shadow">
+              <MailCheck className="w-8 h-8 text-primary" />
             </div>
-            <h1 className="font-sans text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight">
+            <h1 className="font-sans text-2xl sm:text-3xl font-black text-foreground tracking-tight">
               {t("auth.verify_email_title")}
             </h1>
-            <p className="text-sm text-[var(--text-secondary)] font-medium mt-1.5 max-w-xs mx-auto">
+            <p className="text-sm text-textSecondary font-medium mt-1.5 max-w-xs mx-auto">
               {t("auth.verify_email_subtitle")}
             </p>
             {activeEmail && (
-              <p className="text-xs font-black text-[var(--primary)] mt-1.5">{activeEmail}</p>
+              <p className="text-xs font-black text-primary mt-1.5">{activeEmail}</p>
             )}
           </div>
 
-          <Card className="p-6 sm:p-8 shadow-xl bg-white/95 dark:bg-[#121F33]/95 backdrop-blur-md border-2 border-[#E8DCCB] dark:border-[#233A5E]">
+          <Card className="p-6 sm:p-8 bg-surface/95 backdrop-blur-md">
             {user?.isEmailVerified ? (
               <div className="text-center space-y-4">
-                <div className="w-14 h-14 mx-auto rounded-full bg-[#10B981]/15 border border-[#10B981]/40 flex items-center justify-center text-[#10B981]">
+                <div className="w-14 h-14 mx-auto rounded-full bg-success-soft flex items-center justify-center text-success">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-lg font-black text-[var(--foreground)]">
+                <h3 className="text-lg font-black text-foreground">
                   {t("auth.already_verified_title")}
                 </h3>
-                <p className="text-sm text-[var(--text-secondary)]">
+                <p className="text-sm text-textSecondary">
                   {t("auth.already_verified_desc")}
                 </p>
                 <Link href="/">
@@ -169,7 +169,7 @@ export function VerifyEmailPage() {
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                 {serverError && (
-                  <div className="p-3.5 rounded-2xl bg-[#EF4444]/10 border-2 border-[#EF4444]/35 text-[#DC2626] dark:text-[#F87171] text-sm font-bold">
+                  <div className="p-3.5 rounded-2xl bg-error-soft border border-error/30 text-error-text text-sm font-bold">
                     {serverError}
                   </div>
                 )}
@@ -226,10 +226,10 @@ export function VerifyEmailPage() {
               </form>
             )}
 
-            <div className="mt-6 pt-6 border-t border-[var(--border)] text-center">
+            <div className="mt-6 pt-6 border-t border-border text-center">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--foreground)] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-textSecondary hover:text-foreground transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> {t("auth.back_to_home")}
               </Link>

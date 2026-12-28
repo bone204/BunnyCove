@@ -31,15 +31,12 @@ export function Header() {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      // Always show when close to the top
       if (currentScrollY <= 40) {
         setIsVisible(true);
       } else if (currentScrollY > prevScrollY + 5) {
-        // Scrolling DOWN -> hide smoothly
         setIsVisible(false);
         setShowUserMenu(false);
       } else if (currentScrollY < prevScrollY - 5) {
-        // Scrolling UP -> reveal smoothly
         setIsVisible(true);
       }
 
@@ -77,11 +74,11 @@ export function Header() {
       >
         {/* Email Verification Alert Banner */}
         {showVerifyBanner && (
-          <div className="mb-2 bg-[#FFF3CD] dark:bg-[#2A2310] border-2 border-[#FFEBAA] dark:border-[#4D3B16] px-4 py-1.5 rounded-full text-center text-xs font-bold text-[#856404] dark:text-[#FFEBAA] flex flex-wrap items-center justify-center gap-x-2 gap-y-1 shadow-sm">
+          <div className="mb-2 bg-warning-soft border border-warning/30 px-4 py-1.5 rounded-full text-center text-xs font-bold text-warning-text flex flex-wrap items-center justify-center gap-x-2 gap-y-1 shadow-sm">
             <span>⚠️ {t("header.verify_email_banner")}</span>
             <Link
               href="/verify-email"
-              className="underline text-[#D98E52] hover:opacity-80 inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              className="underline text-primary hover:opacity-80 inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               {t("header.verify_now")}
             </Link>
@@ -89,28 +86,28 @@ export function Header() {
         )}
 
         {/* Floating Pill Nav Bar */}
-        <div className="w-full rounded-full border-2 border-[#E8DCCB] dark:border-[#243B5A] bg-white/90 dark:bg-[#111B2B]/90 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)] px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+        <div className="w-full rounded-full border border-border bg-surface-elevated/92 backdrop-blur-md card-shadow px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
           {/* Brand Logo & Name */}
           <Link
             href="/"
             className="flex items-center gap-2.5 cursor-pointer group hover:opacity-95 transition-opacity"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFF4E6] dark:bg-[#2DD4BF]/20 border-2 border-[#FED7AA] dark:border-[#2DD4BF]/40 flex items-center justify-center text-lg sm:text-xl group-hover:scale-110 transition-transform shadow-xs">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-primary-soft flex items-center justify-center text-lg sm:text-xl group-hover:scale-105 transition-transform">
               🐰
             </div>
             <div className="flex flex-col">
-              <span className="font-black text-base sm:text-lg leading-none text-[var(--foreground)] tracking-tight">
+              <span className="font-black text-base sm:text-lg leading-none text-foreground tracking-tight">
                 {t("appName")}
               </span>
-              <span className="text-[10px] uppercase font-black tracking-widest text-[#FF8D1E] dark:text-[#FFA34D] flex items-center gap-1 mt-0.5">
-                {t("header.cozy_gaming")} <Sparkles className="w-2.5 h-2.5 text-[#F59E0B] dark:text-[#FCD34D]" />
+              <span className="text-[10px] uppercase font-extrabold tracking-widest text-primary flex items-center gap-1 mt-0.5">
+                {t("header.cozy_gaming")} <Sparkles className="w-2.5 h-2.5 text-honey" />
               </span>
             </div>
           </Link>
 
-          {/* Center Mini-Game Badge Pill (Chumbi Valley Mini-Game Banner Style) */}
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF8D1E]/10 dark:bg-[#2DD4BF]/10 border border-[#FF8D1E]/20 dark:border-[#2DD4BF]/20 text-xs font-black text-[#C2410C] dark:text-[#5EEAD4]">
-            <span className="w-2 h-2 rounded-full bg-[#FF8D1E] dark:bg-[#2DD4BF] animate-pulse" />
+          {/* Center Mini-Game Badge Pill */}
+          <div className="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-subtle text-xs font-bold text-textSecondary">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             <span>{t("home.mini_game_banner")}</span>
           </div>
 
@@ -119,10 +116,10 @@ export function Header() {
             {/* Language Switcher Button */}
             <button
               onClick={toggleLocale}
-              className="flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3 sm:px-3.5 rounded-full border-2 border-[var(--border)] bg-[var(--background)] hover:border-[#FF8D1E] dark:hover:border-[#2DD4BF] text-xs font-black text-[var(--foreground)] transition-all duration-200 cursor-pointer shadow-xs active:scale-95"
+              className="flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3 sm:px-3.5 rounded-full border border-border bg-surface-subtle hover:border-border-strong hover:bg-surface-elevated text-xs font-extrabold text-foreground transition-all duration-200 cursor-pointer active:scale-95"
               title="Language Switcher"
             >
-              <Globe className="w-3.5 h-3.5 text-[#FF8D1E] dark:text-[#2DD4BF]" />
+              <Globe className="w-3.5 h-3.5 text-primary" />
               <span className="uppercase">{locale}</span>
             </button>
 
@@ -134,7 +131,7 @@ export function Header() {
               <div className="relative">
                 <button
                   onClick={() => setShowUserMenu(!showUserMenu)}
-                  className="flex items-center gap-2 h-9 sm:h-10 p-1 pr-2.5 rounded-full border-2 border-[var(--border)] hover:border-[#FF8D1E] dark:hover:border-[#2DD4BF] transition-colors cursor-pointer bg-[var(--background)] shadow-xs"
+                  className="flex items-center gap-2 h-9 sm:h-10 p-1 pr-2.5 rounded-full border border-border hover:border-border-strong hover:bg-surface-elevated transition-colors cursor-pointer bg-surface-subtle"
                 >
                   <Avatar
                     src={user.avatarUrl}
@@ -142,7 +139,7 @@ export function Header() {
                     size="xs"
                     isOnline={true}
                   />
-                  <span className="hidden md:inline-block text-xs font-black text-[var(--foreground)] max-w-[100px] truncate">
+                  <span className="hidden md:inline-block text-xs font-extrabold text-foreground max-w-[100px] truncate">
                     {user.displayName}
                   </span>
                 </button>
@@ -154,12 +151,12 @@ export function Header() {
                       className="fixed inset-0 z-40"
                       onClick={() => setShowUserMenu(false)}
                     />
-                    <div className="absolute right-0 mt-3 w-56 rounded-3xl bg-[var(--surface)] border-2 border-[var(--border)] shadow-xl p-3 z-50 animate-in fade-in zoom-in-95">
-                      <div className="px-3 py-2 border-b border-[var(--border)] mb-2">
-                        <p className="text-sm font-black text-[var(--foreground)] truncate">
+                    <div className="absolute right-0 mt-3 w-56 rounded-3xl bg-surface-elevated border border-border card-shadow p-3 z-50 animate-in fade-in zoom-in-95">
+                      <div className="px-3 py-2 border-b border-border mb-2">
+                        <p className="text-sm font-black text-foreground truncate">
                           {user.displayName}
                         </p>
-                        <p className="text-xs text-[var(--text-secondary)] font-medium truncate">
+                        <p className="text-xs text-textSecondary font-medium truncate">
                           {user.email || `@${user.username}`}
                         </p>
                       </div>
@@ -168,7 +165,7 @@ export function Header() {
                         <Link
                           href="/verify-email"
                           onClick={() => setShowUserMenu(false)}
-                          className="w-full flex items-center gap-2 px-3 py-2 rounded-2xl text-xs font-bold text-[#E08E00] hover:bg-[#E08E00]/10 transition-colors cursor-pointer mb-1"
+                          className="w-full flex items-center gap-2 px-3 py-2 rounded-2xl text-xs font-bold text-warning-text hover:bg-warning-soft transition-colors cursor-pointer mb-1"
                         >
                           <MailCheck className="w-4 h-4" />
                           <span>{t("header.verify_email")}</span>
@@ -177,7 +174,7 @@ export function Header() {
 
                       <button
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2 px-3 py-2 rounded-2xl text-xs font-bold text-[#D90429] hover:bg-[#D90429]/10 transition-colors cursor-pointer"
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-2xl text-xs font-bold text-error-text hover:bg-error-soft transition-colors cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
                         <span>{t("header.logout")}</span>
@@ -189,12 +186,20 @@ export function Header() {
             ) : (
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <Link href="/login">
-                  <Button variant="ghost" size="sm" className="h-[36px] sm:h-[40px] px-3 sm:px-4 text-xs font-black text-[var(--foreground)] hover:text-[#10B981] dark:hover:text-[#2DD4BF]">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-[36px] sm:h-[40px] px-3 sm:px-4 text-xs font-extrabold text-foreground hover:text-primary"
+                  >
                     {t("signIn")}
                   </Button>
                 </Link>
                 <Link href="/register">
-                  <Button variant="primary" size="sm" className="h-[36px] sm:h-[40px] px-3.5 sm:px-5 text-xs font-black">
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    className="h-[36px] sm:h-[40px] px-3.5 sm:px-5 text-xs font-extrabold"
+                  >
                     {t("signUp")}
                   </Button>
                 </Link>
@@ -204,7 +209,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Dynamic spacer matching floating header height (expands when verification banner is visible) */}
+      {/* Dynamic spacer matching floating header height */}
       <div
         className={`w-full transition-all duration-200 ${
           showVerifyBanner ? "h-28 sm:h-32" : "h-20 sm:h-24"

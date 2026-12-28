@@ -76,7 +76,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--background)] relative overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-background relative overflow-x-hidden">
       <CloudSeaBackground />
       <Header />
 
@@ -84,21 +84,21 @@ export function LoginPage() {
         <div className="w-full max-w-md">
           {/* Mascot / Title */}
           <div className="text-center mb-7">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-[#FF8D1E]/15 dark:bg-[#2DD4BF]/15 border-2 border-[#FF8D1E]/30 dark:border-[#2DD4BF]/35 text-3xl mb-4 shadow-sm">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-primary-soft text-3xl mb-4 card-shadow">
               🐰
             </div>
-            <h1 className="font-sans text-2xl sm:text-3xl font-black text-[var(--foreground)] tracking-tight">
+            <h1 className="font-sans text-2xl sm:text-3xl font-black text-foreground tracking-tight">
               {t("auth.login_title")}
             </h1>
-            <p className="text-sm text-[var(--text-secondary)] font-medium mt-1.5">
+            <p className="text-sm text-textSecondary font-medium mt-1.5">
               {t("auth.login_subtitle")}
             </p>
           </div>
 
-          <Card className="p-6 sm:p-8 shadow-xl bg-white/95 dark:bg-[#121F33]/95 backdrop-blur-md border-2 border-[#E8DCCB] dark:border-[#233A5E]">
+          <Card className="p-6 sm:p-8 bg-surface/95 backdrop-blur-md">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               {serverError && (
-                <div className="p-3.5 rounded-2xl bg-[#EF4444]/10 border-2 border-[#EF4444]/35 text-[#DC2626] dark:text-[#F87171] text-sm font-bold">
+                <div className="p-3.5 rounded-2xl bg-error-soft border border-error/30 text-error-text text-sm font-bold">
                   {serverError}
                 </div>
               )}
@@ -123,7 +123,7 @@ export function LoginPage() {
                 <div className="flex justify-end">
                   <Link
                     href="/forgot-password"
-                    className="text-xs font-bold text-[var(--primary)] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-primary hover:underline cursor-pointer"
                   >
                     {t("forgotPassword")}
                   </Link>
@@ -142,11 +142,11 @@ export function LoginPage() {
               </Button>
             </form>
 
-            <div className="mt-6 pt-6 border-t border-[var(--border)] text-center text-sm text-[var(--text-secondary)] font-medium">
+            <div className="mt-6 pt-6 border-t border-border text-center text-sm text-textSecondary font-medium">
               <span>{t("dontHaveAccount")} </span>
               <Link
                 href="/register"
-                className="font-black text-[var(--primary)] hover:underline cursor-pointer inline-flex items-center gap-1"
+                className="font-black text-primary hover:underline cursor-pointer inline-flex items-center gap-1"
               >
                 {t("auth.register_now")} <Sparkles className="w-3.5 h-3.5" />
               </Link>

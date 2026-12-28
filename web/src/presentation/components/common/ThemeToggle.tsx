@@ -14,7 +14,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-[var(--border)] bg-[var(--background)] opacity-50" />
+      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-border bg-surface-subtle opacity-50" />
     );
   }
 
@@ -25,12 +25,12 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Toggle theme"
-      className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[#FF8D1E] dark:hover:border-[#2DD4BF] flex items-center justify-center transition-all duration-200 cursor-pointer select-none active:scale-95 shadow-xs"
+      className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-border bg-surface-subtle text-foreground hover:border-border-strong hover:bg-surface-elevated flex items-center justify-center transition-all duration-200 cursor-pointer select-none active:scale-95"
     >
       {isDark ? (
-        <Sun className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#2DD4BF] transition-transform duration-200 rotate-0 scale-100" />
+        <Sun className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-primary transition-transform duration-200" />
       ) : (
-        <Moon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#FF8D1E] transition-transform duration-200 rotate-0 scale-100" />
+        <Moon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-primary transition-transform duration-200" />
       )}
     </button>
   );

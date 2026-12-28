@@ -5,61 +5,238 @@
 :root {
   /* ======================================================== */
   /* LIGHT MODE: HONEY OAK & SWEET CREAM                      */
-  /* Crisp azure skies, honey carrot accents, warm oak wood   */
+  /* Crisp sky, pure porcelain cards, warm oat recessed wells */
   /* ======================================================== */
-  --primary: #FF8D1E;
-  --primary-hover: #F07A0B;
-  --primary-foreground: #FFFFFF;
-  --background: #F8F5EE;
-  --surface: #FFFFFF;
-  --foreground: #2A1D13;
-  --text-secondary: #735D4B;
-  --border: #E8DCCB;
-  --card: #FFFFFF;
-  --card-border: #E8DCCB;
-  --card-foreground: #2A1D13;
-  --success: #10B981;
-  --warning: #F59E0B;
-  --error: #EF4444;
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
 
-  /* Floating Island Accents */
-  --accent-carrot: #FF8D1E;
-  --accent-bow: #FF5277;
-  --accent-mint: #0EA5E9;
-  --accent-honey: #F59E0B;
-  --accent-cloud: #FFFFFF;
+  /* 4-Step Elevation Ladder (RGB channels for Tailwind opacity modifiers) */
+  --background-rgb: 243 239 230;
+  --surface-rgb: 255 255 255;
+  --surface-subtle-rgb: 244 237 226;
+  --surface-elevated-rgb: 255 255 255;
+  --tile-rgb: 255 255 255;
+  --tile-foreground-rgb: 42 29 19;
+  --foreground-rgb: 38 26 17;
+  --text-secondary-rgb: 104 84 68;
+  --border-rgb: 221 208 189;
+  --border-strong-rgb: 196 177 152;
+  --surface-highlight: rgba(255, 255, 255, 0.95);
+  --backdrop-rgb: 24 20 16;
+
+  /* Brand Primary: Vibrant Honey Carrot */
+  --primary-rgb: 245 129 22;
+  --primary-hover-rgb: 226 112 10;
+  --primary-foreground-rgb: 255 255 255;
+  --primary-edge-rgb: 196 94 0;
+  --primary-soft-rgb: 255 241 224;
+  --primary-text-rgb: 180 72 10;
+
+  /* Semantic Status */
+  --success-rgb: 16 168 118;
+  --success-soft-rgb: 232 250 243;
+  --success-text-rgb: 5 128 88;
+  --success-edge-rgb: 6 128 88;
+
+  --warning-rgb: 235 148 12;
+  --warning-soft-rgb: 255 244 222;
+  --warning-text-rgb: 168 78 6;
+  --warning-edge-rgb: 196 110 6;
+
+  --error-rgb: 228 62 68;
+  --error-hover-rgb: 208 42 48;
+  --error-soft-rgb: 254 238 239;
+  --error-text-rgb: 196 34 42;
+  --error-edge-rgb: 174 28 36;
+  --destructive-foreground-rgb: 255 255 255;
+
+  /* Game Isle Accents (Vivid & Crisp Interior Wells) */
+  --accent-carrot-rgb: 245 126 24;
+  --accent-carrot-hover-rgb: 224 108 12;
+  --accent-carrot-edge-rgb: 196 90 0;
+  --accent-carrot-surface-rgb: 255 241 224;
+  --accent-carrot-surface-to-rgb: 255 224 189;
+  --accent-carrot-chip-rgb: 255 243 228;
+  --accent-carrot-text-rgb: 168 68 8;
+  --accent-carrot-foreground-rgb: 255 255 255;
+
+  --accent-bow-rgb: 242 74 112;
+  --accent-bow-hover-rgb: 222 54 94;
+  --accent-bow-edge-rgb: 194 36 74;
+  --accent-bow-surface-rgb: 255 235 240;
+  --accent-bow-surface-to-rgb: 255 210 222;
+  --accent-bow-chip-rgb: 255 239 243;
+  --accent-bow-text-rgb: 196 26 66;
+  --accent-bow-foreground-rgb: 255 255 255;
+
+  --accent-sky-rgb: 14 156 222;
+  --accent-sky-hover-rgb: 6 132 196;
+  --accent-sky-edge-rgb: 4 114 172;
+  --accent-sky-surface-rgb: 232 246 255;
+  --accent-sky-surface-to-rgb: 210 236 254;
+  --accent-sky-chip-rgb: 235 247 255;
+  --accent-sky-text-rgb: 8 112 172;
+  --accent-sky-foreground-rgb: 255 255 255;
+
+  --accent-chat-bubble-rgb: 14 156 222;
+  --accent-chat-bubble-fg-rgb: 255 255 255;
+
+  --accent-honey-rgb: 238 152 14;
+  --accent-honey-surface-rgb: 255 245 218;
+  --accent-honey-text-rgb: 168 82 6;
+  --accent-honey-foreground-rgb: 255 255 255;
+
+  /* Podium Medal Tones */
+  --medal-gold-from-rgb: 254 240 138;
+  --medal-gold-to-rgb: 245 158 11;
+  --medal-silver-from-rgb: 241 245 249;
+  --medal-silver-to-rgb: 194 206 220;
+  --medal-bronze-from-rgb: 254 215 170;
+  --medal-bronze-to-rgb: 245 112 24;
+
+  /* Ambient Morning Sky & Softly Tinted Clouds (Never Wash Out White Cards) */
+  --sky-from-rgb: 194 229 252;
+  --sky-via-rgb: 224 241 252;
+  --sky-to-rgb: 243 239 230;
+  --sky-glow-rgb: 253 226 136;
+  --cloud-back-rgb: 204 231 248;
+  --cloud-mid-rgb: 225 240 250;
+  --cloud-front-rgb: 246 243 236;
+  --cloud-float-rgb: 250 252 255;
+  --shimmer-primary-rgb: 245 158 11;
+  --shimmer-secondary-rgb: 251 191 36;
+  --secondary-edge-rgb: 206 190 168;
+
+  /* Direct CSS Variable Aliases */
+  --background: rgb(var(--background-rgb));
+  --surface: rgb(var(--surface-rgb));
+  --surface-subtle: rgb(var(--surface-subtle-rgb));
+  --surface-elevated: rgb(var(--surface-elevated-rgb));
+  --foreground: rgb(var(--foreground-rgb));
+  --text-secondary: rgb(var(--text-secondary-rgb));
+  --border: rgb(var(--border-rgb));
+  --border-strong: rgb(var(--border-strong-rgb));
+  --card: rgb(var(--surface-rgb));
+  --card-border: rgb(var(--border-rgb));
+  --card-foreground: rgb(var(--foreground-rgb));
+  --primary: rgb(var(--primary-rgb));
+  --primary-hover: rgb(var(--primary-hover-rgb));
+  --primary-foreground: rgb(var(--primary-foreground-rgb));
+  --success: rgb(var(--success-rgb));
+  --warning: rgb(var(--warning-rgb));
+  --error: rgb(var(--error-rgb));
+  --destructive: rgb(var(--error-rgb));
+  --destructive-foreground: rgb(var(--destructive-foreground-rgb));
+  --accent-carrot: rgb(var(--accent-carrot-rgb));
+  --accent-bow: rgb(var(--accent-bow-rgb));
+  --accent-sky: rgb(var(--accent-sky-rgb));
+  --accent-mint: rgb(var(--accent-sky-rgb));
+  --accent-honey: rgb(var(--accent-honey-rgb));
+  --accent-stamp: rgb(var(--accent-bow-rgb));
+  --accent-cloud: rgb(var(--cloud-float-rgb));
 }
 
 .dark {
   /* ======================================================== */
-  /* DARK MODE: STARLIT NIGHT CLOUD SEA                       */
-  /* Deep midnight indigo with ethereal mint & teal glow      */
+  /* DARK MODE: STARLIT NIGHT CLOUD SEA (HIGH-CLARITY DEPTH)  */
+  /* Strict 4-step elevation ladder: Deep Sky < Recessed <    */
+  /* Card Surface < Elevated Surface (Crisp without Neon!)    */
   /* ======================================================== */
-  --primary: #2DD4BF;
-  --primary-hover: #5EEAD4;
-  --primary-foreground: #090E17;
-  --background: #090E17;
-  --surface: #111B2B;
-  --foreground: #F0F6FF;
-  --text-secondary: #8CA0B8;
-  --border: #1C2C45;
-  --card: #121F33;
-  --card-border: #233A5E;
-  --card-foreground: #F0F6FF;
-  --success: #34D399;
-  --warning: #FBBF24;
-  --error: #F87171;
-  --destructive: #F87171;
-  --destructive-foreground: #090E17;
 
-  /* Floating Island Accents */
-  --accent-carrot: #FF9233;
-  --accent-bow: #FF6584;
-  --accent-mint: #2DD4BF;
-  --accent-honey: #FCD34D;
-  --accent-cloud: #18263D;
+  /* 4-Step Elevation Ladder */
+  --background-rgb: 8 13 22;
+  --surface-subtle-rgb: 17 26 42;
+  --surface-rgb: 26 38 60;
+  --surface-elevated-rgb: 34 50 78;
+  --tile-rgb: 252 250 247;
+  --tile-foreground-rgb: 38 26 17;
+  --foreground-rgb: 244 248 255;
+  --text-secondary-rgb: 168 186 210;
+  --border-rgb: 46 65 96;
+  --border-strong-rgb: 68 94 134;
+  --surface-highlight: rgba(255, 255, 255, 0.09);
+  --backdrop-rgb: 4 7 14;
+
+  /* Brand Primary: Starlit Spirit Mint */
+  --primary-rgb: 45 212 191;
+  --primary-hover-rgb: 94 234 212;
+  --primary-foreground-rgb: 8 18 20;
+  --primary-edge-rgb: 15 118 110;
+  --primary-soft-rgb: 20 52 64;
+  --primary-text-rgb: 112 240 222;
+
+  /* Semantic Status */
+  --success-rgb: 52 211 153;
+  --success-soft-rgb: 18 54 48;
+  --success-text-rgb: 120 236 192;
+  --success-edge-rgb: 16 140 100;
+
+  --warning-rgb: 251 191 36;
+  --warning-soft-rgb: 54 44 22;
+  --warning-text-rgb: 253 226 138;
+  --warning-edge-rgb: 190 130 12;
+
+  --error-rgb: 248 113 113;
+  --error-hover-rgb: 252 138 138;
+  --error-soft-rgb: 58 26 34;
+  --error-text-rgb: 254 176 176;
+  --error-edge-rgb: 185 45 55;
+  --destructive-foreground-rgb: 255 255 255;
+
+  /* Game Isle Accents (Rich Contrasting Interior Wells & Crisp Chips) */
+  --accent-carrot-rgb: 255 141 30;
+  --accent-carrot-hover-rgb: 255 158 61;
+  --accent-carrot-edge-rgb: 204 98 0;
+  --accent-carrot-surface-rgb: 48 33 22;
+  --accent-carrot-surface-to-rgb: 66 42 24;
+  --accent-carrot-chip-rgb: 46 34 25;
+  --accent-carrot-text-rgb: 254 198 134;
+  --accent-carrot-foreground-rgb: 255 255 255;
+
+  --accent-bow-rgb: 255 82 119;
+  --accent-bow-hover-rgb: 255 107 139;
+  --accent-bow-edge-rgb: 204 41 80;
+  --accent-bow-surface-rgb: 52 25 38;
+  --accent-bow-surface-to-rgb: 72 30 49;
+  --accent-bow-chip-rgb: 50 26 38;
+  --accent-bow-text-rgb: 255 178 196;
+  --accent-bow-foreground-rgb: 255 255 255;
+
+  --accent-sky-rgb: 45 212 191;
+  --accent-sky-hover-rgb: 94 234 212;
+  --accent-sky-edge-rgb: 15 118 110;
+  --accent-sky-surface-rgb: 16 42 64;
+  --accent-sky-surface-to-rgb: 22 58 86;
+  --accent-sky-chip-rgb: 20 46 68;
+  --accent-sky-text-rgb: 148 220 255;
+  --accent-sky-foreground-rgb: 8 18 20;
+
+  --accent-chat-bubble-rgb: 14 165 233;
+  --accent-chat-bubble-fg-rgb: 255 255 255;
+
+  --accent-honey-rgb: 245 158 11;
+  --accent-honey-surface-rgb: 54 43 24;
+  --accent-honey-text-rgb: 253 220 104;
+  --accent-honey-foreground-rgb: 255 255 255;
+
+  /* Podium Medal Tones */
+  --medal-gold-from-rgb: 254 240 138;
+  --medal-gold-to-rgb: 245 158 11;
+  --medal-silver-from-rgb: 241 245 249;
+  --medal-silver-to-rgb: 186 198 214;
+  --medal-bronze-from-rgb: 254 215 170;
+  --medal-bronze-to-rgb: 249 115 22;
+
+  /* Ambient Deep Starlit Sky & Receding Clouds (Strictly Darker than Cards!) */
+  --sky-from-rgb: 6 10 18;
+  --sky-via-rgb: 10 17 30;
+  --sky-to-rgb: 13 22 38;
+  --sky-glow-rgb: 45 212 191;
+  --cloud-back-rgb: 11 19 33;
+  --cloud-mid-rgb: 14 24 41;
+  --cloud-front-rgb: 17 29 49;
+  --cloud-float-rgb: 16 27 46;
+  --shimmer-primary-rgb: 94 234 212;
+  --shimmer-secondary-rgb: 252 211 77;
+  --secondary-edge-rgb: 12 20 34;
 }
 
 @layer base {
@@ -71,19 +248,202 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-nunito), "Quicksand", "Fredoka", system-ui, -apple-system, sans-serif;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+@layer components {
+  /* Tactile Elevated Card Surface (Natural Depth + Soft Top Catch Light, Zero Neon Ring) */
+  .card-shadow {
+    box-shadow:
+      inset 0 1px 0 var(--surface-highlight),
+      0 14px 32px -6px rgb(var(--backdrop-rgb) / 0.12),
+      0 4px 12px -2px rgb(var(--backdrop-rgb) / 0.06);
+  }
+
+  .dark .card-shadow {
+    box-shadow:
+      inset 0 1px 0 var(--surface-highlight),
+      0 18px 40px -6px rgba(0, 0, 0, 0.58),
+      0 6px 16px -4px rgba(0, 0, 0, 0.36);
+  }
+
+  .card-shadow-hover {
+    box-shadow:
+      inset 0 1px 0 var(--surface-highlight),
+      0 22px 42px -8px rgb(var(--backdrop-rgb) / 0.16),
+      0 6px 16px -4px rgb(var(--backdrop-rgb) / 0.08);
+  }
+
+  .dark .card-shadow-hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 24px 48px -8px rgba(0, 0, 0, 0.7),
+      0 8px 20px -4px rgba(0, 0, 0, 0.42);
+  }
+
+  /* Recessed Tonal Well for Preview Panels & Coasters */
+  .recessed-well {
+    box-shadow: inset 0 2px 6px rgb(var(--backdrop-rgb) / 0.06);
+  }
+
+  .dark .recessed-well {
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.34);
+  }
+
+  /* Subtle Warm Gold Top Glow for Rank 1 Podium (No Harsh Neon Outline) */
+  .podium-champion-surface {
+    background: radial-gradient(
+        115% 75% at 50% 0%,
+        rgb(var(--accent-honey-rgb) / 0.2) 0%,
+        transparent 72%
+      ),
+      rgb(var(--surface-elevated-rgb));
+  }
+
+  /* Unified 3D Tactile Button Surfaces (Zero Shadow Conflict on Hover/Active) */
+  .btn-tactile-primary {
+    background-color: rgb(var(--primary-rgb));
+    color: rgb(var(--primary-foreground-rgb));
+    border: 1px solid rgb(var(--primary-edge-rgb) / 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 4px 0 0 rgb(var(--primary-edge-rgb)),
+      0 8px 18px -4px rgb(var(--primary-rgb) / 0.32);
+  }
+  .btn-tactile-primary:hover:not(:disabled) {
+    background-color: rgb(var(--primary-hover-rgb));
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      0 5px 0 0 rgb(var(--primary-edge-rgb)),
+      0 12px 22px -4px rgb(var(--primary-rgb) / 0.4);
+  }
+  .btn-tactile-primary:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+      0 1px 0 0 rgb(var(--primary-edge-rgb)),
+      0 3px 8px -2px rgb(var(--primary-rgb) / 0.22);
+  }
+
+  .btn-tactile-amber {
+    background-color: rgb(var(--accent-carrot-rgb));
+    color: rgb(var(--accent-carrot-foreground-rgb));
+    border: 1px solid rgb(var(--accent-carrot-edge-rgb) / 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 4px 0 0 rgb(var(--accent-carrot-edge-rgb)),
+      0 8px 18px -4px rgb(var(--accent-carrot-rgb) / 0.34);
+  }
+  .btn-tactile-amber:hover:not(:disabled) {
+    background-color: rgb(var(--accent-carrot-hover-rgb));
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      0 5px 0 0 rgb(var(--accent-carrot-edge-rgb)),
+      0 12px 22px -4px rgb(var(--accent-carrot-rgb) / 0.42);
+  }
+  .btn-tactile-amber:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+      0 1px 0 0 rgb(var(--accent-carrot-edge-rgb)),
+      0 3px 8px -2px rgb(var(--accent-carrot-rgb) / 0.22);
+  }
+
+  .btn-tactile-bow {
+    background-color: rgb(var(--accent-bow-rgb));
+    color: rgb(var(--accent-bow-foreground-rgb));
+    border: 1px solid rgb(var(--accent-bow-edge-rgb) / 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 4px 0 0 rgb(var(--accent-bow-edge-rgb)),
+      0 8px 18px -4px rgb(var(--accent-bow-rgb) / 0.34);
+  }
+  .btn-tactile-bow:hover:not(:disabled) {
+    background-color: rgb(var(--accent-bow-hover-rgb));
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      0 5px 0 0 rgb(var(--accent-bow-edge-rgb)),
+      0 12px 22px -4px rgb(var(--accent-bow-rgb) / 0.42);
+  }
+  .btn-tactile-bow:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+      0 1px 0 0 rgb(var(--accent-bow-edge-rgb)),
+      0 3px 8px -2px rgb(var(--accent-bow-rgb) / 0.22);
+  }
+
+  .btn-tactile-sky {
+    background-color: rgb(var(--accent-sky-rgb));
+    color: rgb(var(--accent-sky-foreground-rgb));
+    border: 1px solid rgb(var(--accent-sky-edge-rgb) / 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 4px 0 0 rgb(var(--accent-sky-edge-rgb)),
+      0 8px 18px -4px rgb(var(--accent-sky-rgb) / 0.32);
+  }
+  .btn-tactile-sky:hover:not(:disabled) {
+    background-color: rgb(var(--accent-sky-hover-rgb));
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      0 5px 0 0 rgb(var(--accent-sky-edge-rgb)),
+      0 12px 22px -4px rgb(var(--accent-sky-rgb) / 0.4);
+  }
+  .btn-tactile-sky:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+      0 1px 0 0 rgb(var(--accent-sky-edge-rgb)),
+      0 3px 8px -2px rgb(var(--accent-sky-rgb) / 0.22);
+  }
+
+  .btn-tactile-secondary {
+    background-color: rgb(var(--surface-elevated-rgb));
+    color: rgb(var(--foreground-rgb));
+    border: 1px solid rgb(var(--border-rgb));
+    box-shadow:
+      inset 0 1px 0 var(--surface-highlight),
+      0 3px 0 0 rgb(var(--secondary-edge-rgb)),
+      0 6px 12px -4px rgba(0, 0, 0, 0.14);
+  }
+  .btn-tactile-secondary:hover:not(:disabled) {
+    border-color: rgb(var(--border-strong-rgb));
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 var(--surface-highlight),
+      0 4px 0 0 rgb(var(--secondary-edge-rgb)),
+      0 10px 16px -4px rgba(0, 0, 0, 0.2);
+  }
+  .btn-tactile-secondary:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 rgb(var(--secondary-edge-rgb));
+  }
+
+  .btn-tactile-danger {
+    background-color: rgb(var(--error-rgb));
+    color: rgb(var(--destructive-foreground-rgb));
+    border: 1px solid rgb(var(--error-edge-rgb) / 0.7);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 4px 0 0 rgb(var(--error-edge-rgb)),
+      0 8px 18px -4px rgb(var(--error-rgb) / 0.34);
+  }
+  .btn-tactile-danger:hover:not(:disabled) {
+    background-color: rgb(var(--error-hover-rgb));
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 5px 0 0 rgb(var(--error-edge-rgb)),
+      0 12px 22px -4px rgb(var(--error-rgb) / 0.42);
+  }
+  .btn-tactile-danger:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 rgb(var(--error-edge-rgb));
   }
 }
 
 @layer utilities {
-  .card-shadow {
-    box-shadow: 0 16px 36px -4px rgba(10, 20, 35, 0.08), 0 4px 12px -2px rgba(10, 20, 35, 0.04);
-  }
-
-  .dark .card-shadow {
-    box-shadow: 0 20px 48px -4px rgba(0, 0, 0, 0.65), 0 4px 16px -2px rgba(45, 212, 191, 0.08);
-  }
-
   /* Island Floating Bobbing Animation */
   @keyframes island-bob {
     0%, 100% {
@@ -100,6 +460,17 @@
     }
     50% {
       transform: translateY(-12px);
+    }
+  }
+
+  @keyframes firefly-float {
+    0%, 100% {
+      transform: translate(0px, 0px) scale(1);
+      opacity: 0.45;
+    }
+    50% {
+      transform: translate(8px, -14px) scale(1.15);
+      opacity: 0.85;
     }
   }
 

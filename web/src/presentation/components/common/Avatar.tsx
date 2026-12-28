@@ -56,7 +56,7 @@ export function Avatar({
   return (
     <div className={`relative inline-flex shrink-0 select-none ${className}`}>
       <div
-        className={`relative overflow-hidden rounded-full border-2 border-[#FED7AA] dark:border-[#2DD4BF]/45 bg-gradient-to-br from-[#FFF4E6] to-[#FFE0B2] dark:from-[#162C46] dark:to-[#1E3A5F] flex items-center justify-center font-black text-[#C2410C] dark:text-[#5EEAD4] shadow-xs ${sizeConfig.class}`}
+        className={`relative overflow-hidden rounded-full border border-border-strong bg-primary-soft flex items-center justify-center font-black text-primary-text ${sizeConfig.class}`}
       >
         {shouldRenderImage ? (
           <Image
@@ -76,7 +76,7 @@ export function Avatar({
       {/* Host Crown Icon */}
       {isHost && (
         <div
-          className={`absolute z-10 flex items-center justify-center p-0.5 rounded-full bg-[#F59E0B] text-white shadow-md ${sizeConfig.crownClass}`}
+          className={`absolute z-10 flex items-center justify-center p-0.5 rounded-full bg-honey text-honey-foreground shadow-sm ${sizeConfig.crownClass}`}
           title="Host"
         >
           <Crown className="w-full h-full fill-current" />
@@ -86,8 +86,8 @@ export function Avatar({
       {/* Online indicator dot */}
       {isOnline !== undefined && (
         <span
-          className={`absolute bottom-0 right-0 rounded-full border-2 border-[var(--surface)] ${
-            isOnline ? "bg-[#10B981]" : "bg-[var(--text-secondary)]"
+          className={`absolute bottom-0 right-0 rounded-full border-2 border-surface ${
+            isOnline ? "bg-success" : "bg-textSecondary"
           } ${
             size === "xs" || size === "sm"
               ? "w-2.5 h-2.5"

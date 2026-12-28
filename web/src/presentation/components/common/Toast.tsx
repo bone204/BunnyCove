@@ -51,36 +51,36 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ showToast, removeToast }}>
       {children}
-      {/* Floating pill toast container at bottom center (1:1 parity with Mobile CustomSnackBar, never overlaps Header) */}
+      {/* Floating pill toast container at bottom center (1:1 parity with Mobile CustomSnackBar) */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2.5 pointer-events-none w-full max-w-md px-4">
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl shadow-xl border backdrop-blur-md transition-all duration-300 animate-in fade-in slide-in-from-bottom-4 w-full select-none ${
+            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl card-shadow border backdrop-blur-md transition-all duration-300 animate-in fade-in slide-in-from-bottom-4 w-full select-none ${
               toast.type === "success"
-                ? "bg-[#10B981] text-white border-[#059669] shadow-[#10B981]/25"
+                ? "bg-success text-primary-foreground border-success-edge"
                 : toast.type === "error"
-                ? "bg-[#EF4444] text-white border-[#DC2626] shadow-[#EF4444]/25"
+                ? "bg-error text-destructive-foreground border-error-edge"
                 : toast.type === "warning"
-                ? "bg-[#F59E0B] text-white border-[#D97706] shadow-[#F59E0B]/25"
-                : "bg-[var(--surface)] text-[var(--foreground)] border-[var(--border)] shadow-md"
+                ? "bg-warning text-honey-foreground border-warning-edge"
+                : "bg-surface-elevated text-foreground border-border"
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
               <span className="shrink-0">
-                {toast.type === "success" && <CheckCircle2 className="w-5 h-5 text-white" />}
-                {toast.type === "error" && <AlertCircle className="w-5 h-5 text-white" />}
-                {toast.type === "warning" && <AlertTriangle className="w-5 h-5 text-white" />}
-                {toast.type === "info" && <Info className="w-5 h-5 text-[var(--primary)]" />}
+                {toast.type === "success" && <CheckCircle2 className="w-5 h-5" />}
+                {toast.type === "error" && <AlertCircle className="w-5 h-5" />}
+                {toast.type === "warning" && <AlertTriangle className="w-5 h-5" />}
+                {toast.type === "info" && <Info className="w-5 h-5 text-primary" />}
               </span>
-              <p className="text-sm font-medium leading-snug break-words">
+              <p className="text-sm font-semibold leading-snug break-words">
                 {toast.message}
               </p>
             </div>
 
             <button
               onClick={() => removeToast(toast.id)}
-              className="p-1 rounded-full hover:bg-black/10 active:bg-black/20 text-current/80 hover:text-current transition-colors shrink-0 cursor-pointer"
+              className="p-1 rounded-full hover:bg-foreground/10 active:bg-foreground/20 opacity-80 hover:opacity-100 transition-colors shrink-0 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -90,4 +90,3 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     </ToastContext.Provider>
   );
 }
-
