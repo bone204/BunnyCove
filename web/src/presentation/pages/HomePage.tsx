@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Header } from "../components/layout/Header";
+import { Footer } from "../components/layout/Footer";
 import { Button, Card, Badge, Avatar, Dialog, useToast, CloudSeaBackground } from "../components/common";
 import { useI18n } from "../../infrastructure/locales/useI18n";
 import { useAppSelector } from "../../infrastructure/rtk/store";
@@ -76,7 +77,7 @@ export function HomePage() {
         {/* ======================================================== */}
         {/* 1. HERO SECTION & MAIN COVE FLOATING ISLAND              */}
         {/* ======================================================== */}
-        <section className="max-w-4xl mx-auto text-center space-y-6 pt-2 sm:pt-4">
+        <section id="hero-top" className="max-w-4xl mx-auto text-center space-y-6 pt-2 sm:pt-4 scroll-mt-24">
           {/* Top Pill Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-surface-elevated/90 backdrop-blur-md text-primary-text text-xs sm:text-sm font-extrabold card-shadow hover:-translate-y-0.5 transition-transform cursor-pointer">
             <span className="text-base leading-none">☁️</span>
@@ -175,7 +176,7 @@ export function HomePage() {
         {/* ======================================================== */}
         {/* 2. THREE FLOATING GAME ISLES (NATURAL ELEVATED CARDS)    */}
         {/* ======================================================== */}
-        <section className="w-full max-w-5xl mx-auto mt-14 sm:mt-18 text-left">
+        <section id="game-isles" className="w-full max-w-5xl mx-auto mt-14 sm:mt-18 text-left scroll-mt-24">
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-8 gap-3">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft text-primary-text text-xs font-extrabold mb-2">
@@ -397,7 +398,7 @@ export function HomePage() {
         {/* ======================================================== */}
         {/* 3. BUNNY HALL OF FAME SECTION                            */}
         {/* ======================================================== */}
-        <section className="w-full max-w-5xl mx-auto mt-16 sm:mt-24 pt-10 border-t border-border text-center">
+        <section id="hall-of-fame" className="w-full max-w-5xl mx-auto mt-16 sm:mt-24 pt-10 border-t border-border text-center scroll-mt-24">
           <div className="max-w-2xl mx-auto mb-14 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-honey-surface text-honey-text text-xs font-extrabold">
               <Trophy className="w-3.5 h-3.5" />
@@ -477,7 +478,7 @@ export function HomePage() {
         {/* ======================================================== */}
         {/* 4. CHIBI STICKER LOUNGE SECTION (UNIFIED WARM SURFACE)   */}
         {/* ======================================================== */}
-        <section className="w-full max-w-4xl mx-auto mt-16 sm:mt-24 p-6 sm:p-9 rounded-[32px] bg-surface border border-border card-shadow text-center space-y-6">
+        <section id="sticker-lounge" className="w-full max-w-4xl mx-auto mt-16 sm:mt-24 p-6 sm:p-9 rounded-[32px] bg-surface border border-border card-shadow text-center space-y-6 scroll-mt-24">
           <div className="max-w-2xl mx-auto space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bow-surface text-bow-text text-xs font-extrabold">
               <Sparkles className="w-3.5 h-3.5" />
@@ -536,16 +537,8 @@ export function HomePage() {
         }}
       />
 
-      {/* Footer */}
-      <footer className="border-t border-border bg-surface/90 backdrop-blur-md py-8 text-center text-xs text-textSecondary font-medium mt-16 relative z-10">
-        <div className="container mx-auto px-4 space-y-2">
-          <div className="flex items-center justify-center gap-2 text-sm font-black text-foreground">
-            <span>🐰</span>
-            <span>{t("home.footer_tagline")}</span>
-          </div>
-          <p>{t("home.footer_desc")}</p>
-        </div>
-      </footer>
+      {/* Editorial Monumental Footer with Interactive Spotlight Wordmark */}
+      <Footer onCreateRoom={handleCreateRoom} />
     </div>
   );
 }

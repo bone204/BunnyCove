@@ -224,6 +224,11 @@
     - [x] Replace neon wireframe `border-2` dark mode with warm elevated surfaces, `1px` hairline borders, and recessed game-isle wells
     - [x] Refactor all Web common components, Header, Background, HomePage, and Auth pages to eliminate 100% of hardcoded `#hex` color literals
     - [x] Verify with zero-hex regex audit (0 matches), `tsc --noEmit` (0 errors), `eslint src` (0 errors), and live reload on `http://localhost:3001`
+  - [x] 9.5.2 RotatingText Kinetic Footer (`Footer.tsx` + `RotatingText.tsx` inspired by `qkit_website_v6` `dev` branch):
+    - [x] Implement reusable `web/src/presentation/components/common/RotatingText.tsx` with grapheme-safe Vietnamese splitting (`Intl.Segmenter`), smooth auto-width spring morphing, staggered letter flip, and `prefers-reduced-motion` support
+    - [x] Add rotating spring keyframes in `web/src/app/globals.css` and localized rotating word list in `web/src/infrastructure/locales/vi.json` & `en.json`
+    - [x] Implement `web/src/presentation/components/layout/Footer.tsx` with massive `BUNNY` + color-cycling `<RotatingText />` pill, sliding-dot hover navigation, quick actions, and ecosystem badges (0 hardcoded `#hex`)
+    - [x] Integrate `<Footer />` into `HomePage.tsx` and verify zero `#hex`, `tsc --noEmit`, `eslint src`, and live compilation on `http://localhost:3001`
   - [x] Run `npm run lint` and `npm run build` for zero-error clean validation (9/9 routes built cleanly)
 
 ---
