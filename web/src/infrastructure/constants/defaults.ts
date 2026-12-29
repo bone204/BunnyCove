@@ -7,6 +7,7 @@ export const StorageKeys = {
   userProfile: 'bunny_cove_user_profile',
   theme: 'bunny_cove_theme',
   locale: 'bunny_cove_locale',
+  soundMuted: 'bunny_cove_sound_muted',
 } as const;
 
 export const AppDefaults = {

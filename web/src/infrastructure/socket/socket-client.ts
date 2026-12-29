@@ -16,7 +16,11 @@ export class SocketClient {
   }
 
   connect(customToken?: string): Socket {
-    if (this.socket?.connected) {
+    // Reuse the existing (connected or still connecting) socket to avoid duplicate sessions
+    if (this.socket) {
+      if (!this.socket.connected && !this.socket.active) {
+        this.socket.connect();
+      }
       return this.socket;
     }
 

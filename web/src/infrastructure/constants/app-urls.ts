@@ -75,5 +75,10 @@ export const AppUrls = {
     matchMessages: (matchId: string) => `${BASE_URL}/chat/matches/${encodeURIComponent(matchId)}/messages`,
     message: (messageId: string) => `${BASE_URL}/chat/messages/${encodeURIComponent(messageId)}`,
   },
+
+  // Relative REST paths consumed by RTK Query (joined with baseUrl by fetchBaseQuery)
+  paths: {
+    chatRoomMessages: (roomCode: string) => `/chat/rooms/${encodeURIComponent(roomCode)}/messages`,
+  },
 } as const;
 

@@ -1,8 +1,10 @@
+import type { CaroGameState } from "./caro.entity";
+
 export interface Player {
   id: string;
   socketId: string;
   name: string;
-  avatarId: string;
+  avatarId?: string;
   isHost: boolean;
   isReady: boolean;
   isConnected: boolean;
@@ -16,7 +18,7 @@ export interface Room {
   status: RoomStatus;
   maxPlayers: number;
   players: Player[];
-  currentGame?: string | null;
+  selectedGame?: string | null;
+  gameState?: CaroGameState | null;
   createdAt: number;
 }
-

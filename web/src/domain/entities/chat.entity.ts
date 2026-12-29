@@ -6,6 +6,7 @@ export interface ChatMessage {
   matchId?: string | null;
   senderId?: string | null;
   senderName?: string | null;
+  senderAvatar?: string | null;
   content: string;
   type: MessageType;
   isEdited: boolean;
@@ -13,9 +14,25 @@ export interface ChatMessage {
   isDeleted: boolean;
   deletedAt?: string | null;
   createdAt: string;
+  /**
+   * Local-only system event key (i18n key + params), rendered by the client.
+   * Never sent to the server.
+   */
+  systemKey?: string;
+  systemParams?: Record<string, string | number>;
 }
 
 export type StickerCategory = "emotion" | "reaction" | "action";
+
+export type BunnyStickerId =
+  | "bunny_happy"
+  | "bunny_angry"
+  | "bunny_love"
+  | "bunny_playful"
+  | "bunny_crying"
+  | "bunny_cheer"
+  | "bunny_sleepy"
+  | "bunny_shocked";
 
 export interface BunnySticker {
   id: string;
@@ -30,3 +47,8 @@ export interface QuickReaction {
   textVi: string;
 }
 
+export interface ChatMessageDeletedEvent {
+  messageId: string;
+  roomCode: string | null;
+  isDeleted: boolean;
+}

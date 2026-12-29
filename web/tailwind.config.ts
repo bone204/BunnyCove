@@ -123,6 +123,20 @@ const config: Config = {
           secondary: withAlpha("--shimmer-secondary-rgb"),
         },
         stamp: withAlpha("--accent-bow-rgb"),
+        bunny: {
+          fur: withAlpha("--bunny-fur-rgb"),
+          shade: withAlpha("--bunny-fur-shade-rgb"),
+          ink: withAlpha("--bunny-ink-rgb"),
+          blush: withAlpha("--bunny-blush-rgb"),
+          ear: withAlpha("--bunny-ear-rgb"),
+          tear: withAlpha("--bunny-tear-rgb"),
+        },
+        board: {
+          wood: withAlpha("--board-wood-rgb"),
+          woodTo: withAlpha("--board-wood-to-rgb"),
+          line: withAlpha("--board-line-rgb"),
+          frame: withAlpha("--board-frame-rgb"),
+        },
       },
       fontFamily: {
         sans: [

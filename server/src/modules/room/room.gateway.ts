@@ -145,6 +145,43 @@ export class RoomGateway implements OnGatewayConnection, OnGatewayDisconnect {
     };
   }
 
+  @SubscribeMessage('room:sync')
+  async handleSyncRoom(
+    @ConnectedSocket() client: Socket,
+    @MessageBody() payload?: { roomCode?: string },
+  ) {
+    const activeRoom = this.roomService.getRoomBySocket(client.id);
+    const requestedCode = payload?.roomCode?.trim().toUpperCase();
+
+    if (activeRoom && (!requestedCode || activeRoom.code === requestedCode)) {
+      await client.join(activeRoom.code);
+      return {
+        success: true,
+        code: ResponseCodes.SUCCESS,
+        data: this.roomService.serializeRoom(activeRoom),
+      };
+    }
+
+    if (requestedCode) {
+      const targetRoom = this.roomService.getRoom(requestedCode);
+      if (targetRoom) {
+        return {
+          success: true,
+          code: ResponseCodes.SUCCESS,
+          data: targetRoom,
+        };
+      }
+    }
+
+    return {
+      success: false,
+      error: {
+        code: ResponseCodes.ROOM_NOT_FOUND,
+        message: 'Room not found',
+      },
+    };
+  }
+
   @SubscribeMessage('room:leave')
   async handleLeaveRoom(@ConnectedSocket() client: Socket) {
     const roomCode = this.roomService.leaveCurrentRoom(client.id);

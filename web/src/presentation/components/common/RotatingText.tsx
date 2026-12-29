@@ -54,7 +54,7 @@ export interface RotatingTextProps {
 
 const splitIntoCharacters = (text: string): string[] => {
   if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
-    const segmenter = new Intl.Segmenter("vi", { granularity: "grapheme" });
+    const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
     return Array.from(segmenter.segment(text), (seg) => seg.segment);
   }
   return Array.from(text);
@@ -64,15 +64,15 @@ export const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
   (
     {
       texts,
-      transition = { type: "spring", damping: 25, stiffness: 300 },
-      initial = { y: "100%", opacity: 0 },
+      transition = { type: "spring", damping: 26, stiffness: 210 },
+      initial = { y: "110%", opacity: 0 },
       animate = { y: 0, opacity: 1 },
-      exit = { y: "-120%", opacity: 0 },
-      animatePresenceMode = "popLayout",
+      exit = { y: "-110%", opacity: 0 },
+      animatePresenceMode = "sync",
       animatePresenceInitial = false,
       rotationInterval = 2800,
-      staggerDuration = 0.02,
-      staggerFrom = "last",
+      staggerDuration = 0.016,
+      staggerFrom = "center",
       loop = true,
       auto = true,
       splitBy = "characters",
@@ -86,7 +86,11 @@ export const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
     ref
   ) => {
     const [currentTextIndex, setCurrentTextIndex] = useState<number>(0);
-    const [containerWidth, setContainerWidth] = useState<number | undefined>(undefined);
+    const [dimensions, setDimensions] = useState<{
+      width: number;
+      height: number;
+      isShrinking: boolean;
+    } | null>(null);
     const probeRef = useRef<HTMLSpanElement>(null);
 
     const safeIndex = texts.length > 0 ? currentTextIndex % texts.length : 0;
@@ -118,33 +122,39 @@ export const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
       }));
     }, [currentText, splitBy]);
 
-    const measureWidth = useCallback(() => {
+    const measureDimensions = useCallback(() => {
       if (!probeRef.current) return;
-      const measured = Math.ceil(probeRef.current.getBoundingClientRect().width);
-      if (measured > 0) {
-        setContainerWidth(measured + 6);
+      const rect = probeRef.current.getBoundingClientRect();
+      const measuredWidth = Math.ceil(rect.width);
+      const measuredHeight = Math.ceil(rect.height);
+      if (measuredWidth > 0 && measuredHeight > 0) {
+        setDimensions((prev) => ({
+          width: measuredWidth,
+          height: measuredHeight,
+          isShrinking: prev !== null ? measuredWidth < prev.width : false,
+        }));
       }
     }, []);
 
     useLayoutEffect(() => {
-      measureWidth();
-    }, [currentText, mainClassName, measureWidth]);
+      measureDimensions();
+    }, [currentText, elements, mainClassName, measureDimensions]);
 
     useEffect(() => {
       if (typeof window === "undefined") return;
-      window.addEventListener("resize", measureWidth);
+      window.addEventListener("resize", measureDimensions);
       if (document.fonts?.ready) {
-        document.fonts.ready.then(measureWidth).catch(() => {});
+        document.fonts.ready.then(measureDimensions).catch(() => {});
       }
-      return () => window.removeEventListener("resize", measureWidth);
-    }, [measureWidth]);
+      return () => window.removeEventListener("resize", measureDimensions);
+    }, [measureDimensions]);
 
     const getStaggerDelay = useCallback(
       (index: number, totalChars: number): number => {
         if (staggerFrom === "first") return index * staggerDuration;
         if (staggerFrom === "last") return (totalChars - 1 - index) * staggerDuration;
         if (staggerFrom === "center") {
-          const center = Math.floor(totalChars / 2);
+          const center = (totalChars - 1) / 2;
           return Math.abs(center - index) * staggerDuration;
         }
         if (staggerFrom === "random") {
@@ -208,40 +218,74 @@ export const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
       0
     );
 
+    const widthTransition: Transition = dimensions?.isShrinking
+      ? { ...transition, delay: 0.08 }
+      : { ...transition, delay: 0 };
+
     return (
       <span
         className={cn("relative inline-flex items-center justify-center", className)}
         style={style}
       >
+        {/* Offscreen probe renders identical inline-block character spans for exact 1:1 width & height measurement */}
         <span
           ref={probeRef}
           aria-hidden="true"
-          className={cn(mainClassName)}
+          className={cn("inline-flex items-center justify-center whitespace-nowrap", mainClassName)}
           style={{
             position: "fixed",
             visibility: "hidden",
             pointerEvents: "none",
             whiteSpace: "nowrap",
             left: "-9999px",
+            top: 0,
           }}
         >
-          {currentText}
+          <span className="inline-flex flex-nowrap items-center justify-center">
+            {elements.map((wordObj, wordIndex) => (
+              <span
+                key={wordIndex}
+                className={cn("inline-flex flex-nowrap whitespace-nowrap px-[0.04em]", splitLevelClassName)}
+              >
+                {wordObj.characters.map((char, charIndex) => (
+                  <span key={charIndex} className={cn("inline-block", elementLevelClassName)}>
+                    {char}
+                  </span>
+                ))}
+                {wordObj.needsSpace && <span className="inline-block">&nbsp;</span>}
+              </span>
+            ))}
+          </span>
         </span>
 
         <motion.span
-          animate={containerWidth ? { width: containerWidth } : undefined}
-          transition={transition}
+          animate={
+            dimensions
+              ? { width: dimensions.width, height: dimensions.height }
+              : undefined
+          }
+          transition={widthTransition}
+          style={
+            dimensions
+              ? { height: dimensions.height }
+              : undefined
+          }
           className={cn(
-            "relative inline-flex overflow-hidden items-center justify-center whitespace-nowrap",
+            "relative inline-flex items-center justify-center overflow-hidden whitespace-nowrap",
             mainClassName
           )}
         >
           <span className="sr-only">{currentText}</span>
+          {!dimensions && (
+            <span aria-hidden="true" className="invisible px-[0.04em]">
+              {currentText}
+            </span>
+          )}
           <AnimatePresence mode={animatePresenceMode} initial={animatePresenceInitial}>
             <motion.span
               key={safeIndex}
               className={cn(
-                "flex flex-nowrap items-center justify-center",
+                "absolute inset-0 flex flex-nowrap items-center justify-center pointer-events-none",
                 splitBy === "lines" ? "flex-col w-full" : ""
               )}
               aria-hidden="true"
@@ -262,29 +306,50 @@ export const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
                     <span
                       key={wordIndex}
                       className={cn(
-                        "inline-flex flex-nowrap whitespace-nowrap",
+                        "inline-flex shrink-0 flex-nowrap whitespace-nowrap px-[0.04em]",
                         splitLevelClassName
                       )}
                     >
-                      {wordObj.characters.map((char: string, charIndex: number) => (
-                        <motion.span
-                          key={charIndex}
-                          initial={initial}
-                          animate={animate}
-                          exit={exit}
-                          transition={{
-                            ...transition,
-                            delay: getStaggerDelay(
-                              previousCharsCount + charIndex,
-                              totalCharsInCurrent
-                            ),
-                          }}
-                          className={cn("inline-block", elementLevelClassName)}
-                        >
-                          {char}
-                        </motion.span>
-                      ))}
-                      {wordObj.needsSpace && <span className="inline-block">&nbsp;</span>}
+                      {wordObj.characters.map((char: string, charIndex: number) => {
+                        const charOrder = previousCharsCount + charIndex;
+                        const enterDelay = getStaggerDelay(charOrder, totalCharsInCurrent);
+                        // Outer edge characters exit first so shrinking pill walls never clip wide words
+                        const center = (totalCharsInCurrent - 1) / 2;
+                        const maxDist = Math.max(center, 1);
+                        const edgeFirstOrder = maxDist - Math.abs(center - charOrder);
+                        const exitDelay = edgeFirstOrder * (staggerDuration * 0.65);
+
+                        return (
+                          <motion.span
+                            key={charIndex}
+                            variants={{
+                              initial: initial as Target,
+                              animate: {
+                                ...(animate as TargetAndTransition),
+                                transition: {
+                                  ...transition,
+                                  delay: enterDelay,
+                                },
+                              },
+                              exit: {
+                                ...(exit as TargetAndTransition),
+                                transition: {
+                                  duration: 0.18,
+                                  ease: [0.4, 0, 1, 1],
+                                  delay: exitDelay,
+                                },
+                              },
+                            }}
+                            initial="initial"
+                            animate="animate"
+                            exit="exit"
+                            className={cn("inline-block shrink-0", elementLevelClassName)}
+                          >
+                            {char}
+                          </motion.span>
+                        );
+                      })}
+                      {wordObj.needsSpace && <span className="inline-block shrink-0">&nbsp;</span>}
                     </span>
                   );
                 }

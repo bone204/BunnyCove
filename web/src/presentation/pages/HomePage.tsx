@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Play,
@@ -20,6 +19,11 @@ import { Footer } from "../components/layout/Footer";
 import { Button, Card, Badge, Avatar, Dialog, useToast, CloudSeaBackground } from "../components/common";
 import { useI18n } from "../../infrastructure/locales/useI18n";
 import { useAppSelector } from "../../infrastructure/rtk/store";
+import { roomRepository } from "../../infrastructure/repositories/socket-room.repository";
+import { RealtimeRequestError } from "../../domain/repositories/room.repository";
+import { CaroDefaults, RoomCodeRules } from "../../infrastructure/constants/game.constants";
+import { ResponseCodes } from "../../infrastructure/constants/response-codes";
+import { useLocalizedError } from "../../infrastructure/locales/useLocalizedError";
 
 export function HomePage() {
   const router = useRouter();
@@ -28,14 +32,35 @@ export function HomePage() {
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
 
   const [isRequireAuthDialogOpen, setIsRequireAuthDialogOpen] = useState(false);
+  const { getLocalizedError } = useLocalizedError();
   const [roomCodeInput, setRoomCodeInput] = useState("");
+  const [isRoomBusy, setIsRoomBusy] = useState(false);
 
-  const handleCreateRoom = () => {
-    if (!isAuthenticated) {
+  const reportRoomError = (error: unknown) => {
+    const code = error instanceof RealtimeRequestError ? error.code : ResponseCodes.SERVER_ERROR;
+    showToast(getLocalizedError(code), "error");
+  };
+
+  const handleCreateRoom = async () => {
+    if (!isAuthenticated || !user) {
       setIsRequireAuthDialogOpen(true);
       return;
     }
+    if (isRoomBusy) return;
+    setIsRoomBusy(true);
     showToast(t("toasts.creating_room"), "info");
+    try {
+      const room = await roomRepository.createRoom({
+        playerName: user.displayName,
+        avatarId: user.avatarUrl ?? undefined,
+        maxPlayers: CaroDefaults.maxPlayers,
+      });
+      router.push(`/room/${encodeURIComponent(room.code)}`);
+    } catch (error) {
+      reportRoomError(error);
+    } finally {
+      setIsRoomBusy(false);
+    }
   };
 
   const handleJoinSubmit = () => {
@@ -44,7 +69,7 @@ export function HomePage() {
       showToast(t("validation.room_code_required"), "error");
       return;
     }
-    if (code.length !== 6) {
+    if (code.length < RoomCodeRules.minLength || !RoomCodeRules.pattern.test(code)) {
       showToast(t("validation.room_code_length"), "error");
       return;
     }
@@ -55,6 +80,7 @@ export function HomePage() {
     }
 
     showToast(t("toasts.connecting_room", { code }), "success");
+    router.push(`/room/${encodeURIComponent(code)}`);
   };
 
   const stickerItems = [
@@ -139,7 +165,7 @@ export function HomePage() {
                   type="text"
                   value={roomCodeInput}
                   onChange={(e) => setRoomCodeInput(e.target.value.toUpperCase())}
-                  maxLength={6}
+                  maxLength={RoomCodeRules.maxLength}
                   placeholder={t("home.quick_dock_placeholder")}
                   className="bg-transparent border-none outline-none font-extrabold text-xs sm:text-sm tracking-wider uppercase text-foreground placeholder:text-textSecondary placeholder:normal-case placeholder:tracking-normal w-full min-w-0"
                 />
@@ -379,16 +405,16 @@ export function HomePage() {
                 </div>
 
                 <div className="mt-6 pt-2 flex justify-center">
-                  <Link href={isAuthenticated ? "/verify-email" : "/login"} className="block w-full max-w-[230px]">
-                    <Button
-                      variant="mint"
-                      fullWidth
-                      size="md"
-                      rightIcon={<Sparkles className="w-4 h-4 ml-0.5" />}
-                    >
-                      {isAuthenticated ? t("home.test_verify_flow") : t("home.join_chat_club")}
-                    </Button>
-                  </Link>
+                  <Button
+                    variant="mint"
+                    fullWidth
+                    size="md"
+                    onClick={handleCreateRoom}
+                    rightIcon={<Sparkles className="w-4 h-4 ml-0.5" />}
+                    className="max-w-[230px]"
+                  >
+                    {t("home.join_chat_club")}
+                  </Button>
                 </div>
               </Card>
             </div>

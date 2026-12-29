@@ -76,12 +76,38 @@ export class RoomService {
       return { success: false, code: ResponseCodes.ROOM_NOT_FOUND, error: 'Room not found' };
     }
 
+    const existingPlayer = room.players.get(socketId);
+    if (existingPlayer) {
+      const pendingTimer = this.disconnectTimers.get(socketId);
+      if (pendingTimer) {
+        clearTimeout(pendingTimer);
+        this.disconnectTimers.delete(socketId);
+      }
+      existingPlayer.isConnected = true;
+      existingPlayer.disconnectedAt = undefined;
+      if (playerName?.trim()) {
+        existingPlayer.name = playerName.trim();
+      }
+      if (avatarId) {
+        existingPlayer.avatarId = avatarId;
+      }
+      this.socketToRoom.set(socketId, formattedCode);
+      return {
+        success: true,
+        code: ResponseCodes.ROOM_JOINED,
+        room: this.serializeRoom(room),
+      };
+    }
+
     const maxCapacity = room.maxPlayers || 4;
-    if (room.players.size >= maxCapacity && !room.players.has(socketId)) {
+    if (room.players.size >= maxCapacity) {
       return { success: false, code: ResponseCodes.ROOM_FULL, error: `Room is already full (max ${maxCapacity} players)` };
     }
 
-    this.leaveCurrentRoom(socketId);
+    const previousRoom = this.socketToRoom.get(socketId);
+    if (previousRoom && previousRoom !== formattedCode) {
+      this.leaveCurrentRoom(socketId);
+    }
 
     const cleanName = playerName?.trim() || 'Bunny Guest';
     const guestPlayer: Player = {
@@ -301,12 +327,19 @@ export class RoomService {
   }
 
   serializeRoom(room: Room): any {
+    const serializedGameState =
+      room.gameState && room.selectedGame
+        ? this.gameRegistry.getEngine(room.selectedGame)?.serializeState(room.gameState) ??
+          room.gameState
+        : null;
+
     return {
       code: room.code,
       hostSocketId: room.hostSocketId,
       status: room.status,
       maxPlayers: room.maxPlayers || 4,
       selectedGame: room.selectedGame,
+      gameState: serializedGameState,
       players: Array.from(room.players.values()),
       createdAt: room.createdAt,
     };

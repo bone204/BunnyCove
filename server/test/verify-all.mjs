@@ -12,6 +12,7 @@ const testSuites = [
   { name: 'User Profile & Statistics Flow', file: 'verify-profile-flow.mjs' },
   { name: 'Friends & Notifications System Flow', file: 'verify-friends-notifications-flow.mjs' },
   { name: 'Realtime In-Room Chat & Bunny Stickers Flow', file: 'verify-chat-flow.mjs' },
+  { name: 'Caro 15x15 Game Engine & Multiplayer Flow', file: 'verify-caro-flow.mjs' },
 ];
 
 async function runScript(suite) {

@@ -168,8 +168,17 @@
 ---
 
 
+### Phase 4: Implement Caro (Gomoku) 15x15 Game Engine on Server
+- [x] 4.1 Build pluggable `CaroGameEngine` (`server/src/modules/games/engines/caro.engine.ts`) implementing `IGameEngine`:
+  - [ ] 15x15 board initialization, Seat 0 (`X` Carrot) vs Seat 1 (`O` Berry Bow), 30s turn timer metadata, move history & latest move tracking
+  - [ ] `PLACE_STONE` action validation (`NOT_YOUR_TURN`, `INVALID_MOVE`), 4-axis 5-in-a-row win detection returning exact `winningLine` coordinates, 225-move draw detection, and `SURRENDER` action
+  - [ ] Register `CaroGameEngine` automatically inside `GamesModule` (`OnModuleInit`)
+- [x] 4.2 Harden `RoomService` & `RoomGateway` for seamless SPA navigation:
+  - [ ] Make `RoomService.joinRoom` idempotent when the active socket is already inside the target room (preserve host status and active `gameState`)
+  - [ ] Include serialized `gameState` inside `RoomService.serializeRoom` and add `room:sync` WebSocket handler
+- [x] 4.3 Add persistent verification suite `server/test/verify-caro-flow.mjs` and register in `server/test/verify-all.mjs`
+
 ### Upcoming Phases
-- [ ] Phase 4: Implement Caro (Gomoku) 15x15 Game Engine on Server
 - [ ] Phase 5: Implement Bingo 5x5 Game Engine on Server
 - [ ] Phase 7: Connect Flutter Mobile with Server (Room, Games, Chat, Auth)
 - [ ] Phase 8: iOS Specific Polish (Haptics, Audio, Slide Transitions)
@@ -215,7 +224,11 @@
     - [x] Light Theme Harmony ("Honey Oak & Sweet Cream"): Eradicated mint hospital tint, established radiant honey carrot primary (`#FF8D1E`), warm oat cream (`#F8F5EE`), oak borders (`#E8DCCB`), and morning sunrise gradients
     - [x] Clean Island Cards & Capsule Pebble Buttons: Centered golden-ratio pills, removed clumsy bottom cloud SVGs, tactile micro-shadows
   - [ ] Lobby Page (`src/app/lobby/page.tsx` -> `LobbyPage.tsx`): Player card, Create room, Join room, Games carousel
-  - [ ] Room Waiting Page (`src/app/room/[code]/page.tsx` -> `RoomWaitingPage.tsx`): Realtime socket room, Ready state, in-room Chat drawer with stickers
+  - [x] Caro 15x15 Arena & Realtime Room Chat (`src/app/caro/page.tsx` & `src/app/room/[code]/page.tsx` -> `CaroRoomPage.tsx`):
+    - [ ] Clean Architecture layers: `caro.entity.ts`, `chatApi.ts` (stickers catalog & room message history), Web Audio tactile synth (`caroSound.ts`), heuristic Bunny Bot (`caroBot.ts`), full `vi.json` & `en.json` localization
+    - [ ] Playful X/O Micro-Interactions (`CaroPiece.tsx`, `CaroBoard.tsx`, `PlayerMatchBar.tsx`): Chubby Carrot `X` & Berry Bow `O` vector pieces, `motion/react` spring squash-and-stretch stamp drop, 6-particle sparkle/heart radial burst, expanding ripple ring, breathing hover preview, pulsing latest-move aura, 30s turn progress bar, and 5-in-a-row golden laser + synchronized victory hop
+    - [ ] Live In-Room Chat & Chibi Bunny Stickers (`BunnyStickerArt.tsx`, `RoomChatPanel.tsx`): 8 bespoke animated vector Chibi Bunny stickers (zero broken image fallbacks), 5 quick reaction capsule pills, real-time Socket.IO messaging (`chat:send_message`, `chat:send_sticker`, `chat:edit_message`, `chat:delete_message`), floating sticker speech bubbles over player avatars, and mobile unread badge drawer
+    - [ ] Fix `HomePage.tsx` room code input length (`BUNNY-842` format up to 12 chars) and wire Create Room / Join Room / Carrot Isle / Chat Isle directly into authenticated live Caro & Chat rooms
 - [/] 9.5 Verification & Responsive Optimization:
   - [ ] Responsive layout verification across Mobile (<640px), Tablet (640-1024px), Desktop (>1024px)
   - [x] Zero Hardcoded Text: 100% UI strings, toasts, and validation errors declared in `vi.json` & `en.json` via `useI18n()`
