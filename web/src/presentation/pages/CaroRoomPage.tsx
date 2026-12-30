@@ -17,6 +17,7 @@ import { useRoomChat } from "../hooks/useRoomChat";
 import { useTurnClock } from "../hooks/useTurnClock";
 import { useI18n } from "../../infrastructure/locales/useI18n";
 import { useLocalizedError } from "../../infrastructure/locales/useLocalizedError";
+import { useAppSelector } from "../../infrastructure/rtk/store";
 import { soundEngine } from "../../infrastructure/audio/sound-engine";
 import { CaroDefaults } from "../../infrastructure/constants/game.constants";
 
@@ -29,6 +30,7 @@ export function CaroRoomPage({ roomCode }: CaroRoomPageProps) {
   const { t } = useI18n();
   const { getLocalizedError } = useLocalizedError();
   const { showToast } = useToast();
+  const { user } = useAppSelector((state) => state.auth);
   useAuthGuard();
 
   const caro = useCaroRoom(roomCode);
@@ -117,16 +119,17 @@ export function CaroRoomPage({ roomCode }: CaroRoomPageProps) {
   const startLabel = caro.mode === "ONLINE" ? t("caro.rematch") : t("caro.new_practice");
   const startNext = caro.mode === "ONLINE" ? caro.startOnlineRound : caro.startNextPractice;
   const canPlay = caro.isMyTurn && !caro.isBotTurn;
+  const showVerifyBanner = Boolean(user) && !user?.isEmailVerified;
 
   return (
-    <div className="relative flex min-h-screen select-none flex-col overflow-x-hidden bg-background font-sans text-foreground">
+    <div className="relative flex min-h-screen select-none flex-col overflow-x-clip bg-background font-sans text-foreground">
       <CloudSeaBackground />
       <Header />
 
-      <main className="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-3 pb-24 pt-24 sm:px-6 sm:pt-28 lg:pb-8">
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <main className="relative z-10 mx-auto w-full max-w-[1180px] flex-1 px-3 pb-24 pt-2 sm:px-6 sm:pt-3 lg:pb-8">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_390px]">
           {/* ===== Game column ===== */}
-          <section className="min-w-0 space-y-4">
+          <section className="mx-auto w-full max-w-[720px] min-w-0 space-y-3.5 lg:mx-0 lg:max-w-none">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <button
@@ -234,7 +237,11 @@ export function CaroRoomPage({ roomCode }: CaroRoomPageProps) {
 
           {/* ===== Chat column (docked on desktop, bottom sheet on mobile) ===== */}
           <aside
-            className={`fixed inset-x-0 bottom-0 z-[55] h-[78vh] px-2 pb-2 transition-transform duration-300 ease-out lg:sticky lg:top-24 lg:z-10 lg:h-[calc(100vh-7.5rem)] lg:translate-y-0 lg:px-0 lg:pb-0 ${
+            className={`fixed inset-x-0 bottom-0 z-[55] h-[78dvh] px-2 pb-2 transition-transform duration-300 ease-out lg:sticky lg:z-10 lg:min-h-[420px] lg:max-h-[820px] lg:translate-y-0 lg:px-0 lg:pb-0 ${
+              showVerifyBanner
+                ? "lg:top-32 lg:h-[calc(100dvh-9.5rem)]"
+                : "lg:top-24 lg:h-[calc(100dvh-7.5rem)]"
+            } ${
               isChatOpen ? "translate-y-0" : "pointer-events-none translate-y-[110%] lg:pointer-events-auto"
             }`}
           >

@@ -112,7 +112,7 @@ export function CaroBoard({ game, canPlay, onPlace, children }: CaroBoardProps) 
     <div
       role="grid"
       aria-label={t("caro.board_label")}
-      className="relative mx-auto aspect-square w-full max-w-[680px] rounded-[26px] border-2 border-board-frame caro-board-surface p-2 sm:p-3"
+      className="relative aspect-square w-full rounded-[26px] border-2 border-board-frame caro-board-surface p-2 sm:p-3"
     >
       <div className="relative h-full w-full overflow-hidden rounded-2xl border border-board-line/60">
         <div
